@@ -1,5 +1,5 @@
-2026-11-15 07:19:02,740 WARNING database DDL Query made to DB:
-create table `tabAddress` (
+2026-11-15 07:19:47,457 WARNING database DDL Query made to DB:
+create table `tabWebsite Item Group` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -7,63 +7,7 @@ create table `tabAddress` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`address_title` varchar(140),
-`address_type` varchar(140),
-`address_line1` varchar(240),
-`address_line2` varchar(240),
-`city` varchar(140),
-`county` varchar(140),
-`state` varchar(140),
-`country` varchar(140),
-`pincode` varchar(140),
-`email_id` varchar(140),
-`phone` varchar(140),
-`fax` varchar(140),
-`is_primary_address` tinyint(4) NOT NULL DEFAULT 0,
-`is_shipping_address` tinyint(4) NOT NULL DEFAULT 0,
-`disabled` tinyint(4) NOT NULL DEFAULT 0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index `city`(`city`),
-index `country`(`country`),
-index `pincode`(`pincode`),
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:02,798 WARNING database DDL Query made to DB:
-create table `tabSalutation` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`salutation` varchar(140) UNIQUE,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:02,902 WARNING database DDL Query made to DB:
-create table `tabAssignment Rule User` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`user` varchar(140),
-`weight` int(11) NOT NULL DEFAULT 1,
+			`item_group` varchar(140),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -72,8 +16,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,094 WARNING database DDL Query made to DB:
-create table `tabAutomation Action` (
+2026-11-15 07:19:47,589 WARNING database DDL Query made to DB:
+create table `tabDesignation` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -81,147 +25,19 @@ create table `tabAutomation Action` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`step_key` varchar(140),
-`step_type` varchar(140) DEFAULT 'Action',
-`action_type` varchar(140),
-`target` varchar(140) DEFAULT 'trigger',
-`output_alias` varchar(140),
-`params` json,
-`step_condition` longtext,
-`related_condition` json,
-`parent_step` int(11) NOT NULL DEFAULT 0,
-`branch` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,207 WARNING database DDL Query made to DB:
-create table `tabAssignment Rule` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`document_type` varchar(140),
-`due_date_based_on` varchar(140),
-`priority` int(11) NOT NULL DEFAULT 0,
-`disabled` tinyint(4) NOT NULL DEFAULT 0,
-`description` text DEFAULT 'Automatic Assignment',
-`assign_condition` longtext,
-`unassign_condition` longtext,
-`close_condition` longtext,
-`rule` varchar(140),
-`field` varchar(140),
-`last_user` varchar(140),
-`current_index` int(11) NOT NULL DEFAULT 0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,280 WARNING database DDL Query made to DB:
-create table `tabAssignment Rule Day` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`day` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,363 WARNING database DDL Query made to DB:
-create table `tabAutomation Run Step` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`step_idx` int(11) NOT NULL DEFAULT 0,
-`step_key` varchar(140),
-`action_type` varchar(140),
-`status` varchar(140),
-`duration_ms` int(11) NOT NULL DEFAULT 0,
-`detail` longtext,
-`message` text,
-`exception` varchar(140),
-`traceback` longtext,
-`condition` longtext,
-`condition_values` json,
-`output` json,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,421 WARNING database DDL Query made to DB:
-create table `tabAuto Repeat Day` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`day` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,556 WARNING database DDL Query made to DB:
-create table `tabReminder` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`user` varchar(140),
-`remind_at` datetime(6),
+			`designation_name` varchar(140) UNIQUE,
 `description` text,
-`reminder_doctype` varchar(140),
-`reminder_docname` varchar(140),
-`notified` tinyint(4) NOT NULL DEFAULT 0,
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
 `_liked_by` text,
-index `user`(`user`),
-index `remind_at`(`remind_at`),
 index creation(creation))
 			ENGINE=InnoDB
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,621 WARNING database DDL Query made to DB:
-create table `tabMilestone` (
+2026-11-15 07:19:47,750 WARNING database DDL Query made to DB:
+create table `tabDepartment` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -229,36 +45,14 @@ create table `tabMilestone` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`reference_type` varchar(140),
-`reference_name` varchar(140),
-`track_field` varchar(140),
-`value` varchar(140),
-`milestone_tracker` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index `reference_type`(`reference_type`),
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,678 WARNING database DDL Query made to DB:
-ALTER TABLE `tabMilestone`
-				ADD INDEX IF NOT EXISTS `reference_type_reference_name_index`(reference_type, reference_name)
-2026-11-15 07:19:03,716 WARNING database DDL Query made to DB:
-create table `tabMilestone Tracker` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`document_type` varchar(140) UNIQUE,
-`track_field` varchar(140),
+			`department_name` varchar(140),
+`parent_department` varchar(140),
+`company` varchar(140),
+`is_group` tinyint(4) NOT NULL DEFAULT 0,
 `disabled` tinyint(4) NOT NULL DEFAULT 0,
+`lft` int(11) NOT NULL DEFAULT 0,
+`rgt` int(11) NOT NULL DEFAULT 0,
+`old_parent` varchar(140),
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
@@ -268,8 +62,11 @@ index creation(creation))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,781 WARNING database DDL Query made to DB:
-create table `tabAutomation Event Subscription` (
+2026-11-15 07:19:47,876 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDepartment`
+				ADD INDEX IF NOT EXISTS `lft_rgt_index`(lft, rgt)
+2026-11-15 07:19:47,945 WARNING database DDL Query made to DB:
+create table `tabParty Type` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -277,35 +74,19 @@ create table `tabAutomation Event Subscription` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`event_name` varchar(140),
-`correlation_key` varchar(140),
-`status` varchar(140) DEFAULT 'Waiting',
-`expires_at` datetime(6),
-`run` varchar(140),
-`step_key` varchar(140),
-`resume_queue` varchar(140),
-`event_payload` json,
+			`party_type` varchar(140) UNIQUE,
+`account_type` varchar(140),
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
 `_liked_by` text,
-index `event_name`(`event_name`),
-index `correlation_key`(`correlation_key`),
-index `status`(`status`),
-index `expires_at`(`expires_at`),
 index creation(creation))
 			ENGINE=InnoDB
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:03,842 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAutomation Event Subscription`
-				ADD INDEX IF NOT EXISTS `event_correlation_status`(event_name, correlation_key, status)
-2026-11-15 07:19:03,882 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAutomation Event Subscription`
-				ADD INDEX IF NOT EXISTS `event_expiry_status`(status, expires_at)
-2026-11-15 07:19:03,970 WARNING database DDL Query made to DB:
-create table `tabAuto Repeat` (
+2026-11-15 07:19:48,055 WARNING database DDL Query made to DB:
+create table `tabTerritory` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -313,57 +94,178 @@ create table `tabAuto Repeat` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`reference_doctype` varchar(140),
-`reference_document` varchar(140),
-`submit_on_creation` tinyint(4) NOT NULL DEFAULT 0,
-`start_date` date,
-`end_date` date,
-`disabled` tinyint(4) NOT NULL DEFAULT 0,
+			`territory_name` varchar(140) UNIQUE,
+`parent_territory` varchar(140),
+`is_group` tinyint(4) NOT NULL DEFAULT 0,
+`territory_manager` varchar(140),
+`lft` int(11) NOT NULL DEFAULT 0,
+`rgt` int(11) NOT NULL DEFAULT 0,
+`old_parent` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `territory_manager`(`territory_manager`),
+index `lft`(`lft`),
+index `rgt`(`rgt`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:48,173 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTerritory`
+				ADD INDEX IF NOT EXISTS `lft_rgt_index`(lft, rgt)
+2026-11-15 07:19:48,249 WARNING database DDL Query made to DB:
+create table `tabSupplier Group` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`supplier_group_name` varchar(140) UNIQUE,
+`parent_supplier_group` varchar(140),
+`is_group` tinyint(4) NOT NULL DEFAULT 0,
+`payment_terms` varchar(140),
+`lft` int(11) NOT NULL DEFAULT 0,
+`rgt` int(11) NOT NULL DEFAULT 0,
+`old_parent` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `lft`(`lft`),
+index `rgt`(`rgt`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:48,368 WARNING database DDL Query made to DB:
+create table `tabIncoterm` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`code` varchar(64) UNIQUE,
+`title` varchar(140),
+`description` longtext,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:48,545 WARNING database DDL Query made to DB:
+create table `tabTransaction Deletion Record To Delete` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`doctype_name` varchar(140),
+`company_field` varchar(140),
+`document_count` int(11) NOT NULL DEFAULT 0,
+`child_doctypes` text,
+`deleted` tinyint(4) NOT NULL DEFAULT 0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:48,631 WARNING database DDL Query made to DB:
+create table `tabQuotation Lost Reason` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`order_lost_reason` varchar(140) UNIQUE,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:48,752 WARNING database DDL Query made to DB:
+create table `tabEmployee External Work History` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company_name` varchar(140),
+`designation` varchar(140),
+`salary` decimal(21,9) NOT NULL DEFAULT 0.0,
+`address` text,
+`contact` varchar(140),
+`total_experience` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:48,882 WARNING database DDL Query made to DB:
+create table `tabEmail Digest` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`enabled` tinyint(4) NOT NULL DEFAULT 0,
+`company` varchar(140),
 `frequency` varchar(140),
-`repeat_on_day` int(11) NOT NULL DEFAULT 0,
-`repeat_on_last_day` tinyint(4) NOT NULL DEFAULT 0,
-`next_schedule_date` date,
-`generate_separate_documents_for_each_assignee` tinyint(4) NOT NULL DEFAULT 0,
-`notify_by_email` tinyint(4) NOT NULL DEFAULT 0,
-`recipients` text,
-`template` varchar(140),
-`subject` varchar(140),
-`message` text DEFAULT 'Please find attached {{ doc.doctype }} #{{ doc.name }}',
-`print_format` varchar(140),
-`status` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index `next_schedule_date`(`next_schedule_date`),
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:04,069 WARNING database DDL Query made to DB:
-create table `tabAutomation Run` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`automation` varchar(140),
-`automation_title` varchar(140),
-`status` varchar(140),
-`reference_doctype` varchar(140),
-`reference_name` varchar(140),
-`user` varchar(140),
-`depth` int(11) NOT NULL DEFAULT 0,
-`queue_row` varchar(140),
-`started_at` datetime(6),
-`ended_at` datetime(6),
-`error_summary` text,
-`actions_snapshot` json,
-`relationships` json,
-`run_state` json,
+`next_send` varchar(140),
+`income` tinyint(4) NOT NULL DEFAULT 0,
+`expenses_booked` tinyint(4) NOT NULL DEFAULT 0,
+`income_year_to_date` tinyint(4) NOT NULL DEFAULT 0,
+`expense_year_to_date` tinyint(4) NOT NULL DEFAULT 0,
+`bank_balance` tinyint(4) NOT NULL DEFAULT 0,
+`credit_balance` tinyint(4) NOT NULL DEFAULT 0,
+`invoiced_amount` tinyint(4) NOT NULL DEFAULT 0,
+`payables` tinyint(4) NOT NULL DEFAULT 0,
+`sales_orders_to_bill` tinyint(4) NOT NULL DEFAULT 0,
+`purchase_orders_to_bill` tinyint(4) NOT NULL DEFAULT 0,
+`sales_order` tinyint(4) NOT NULL DEFAULT 0,
+`purchase_order` tinyint(4) NOT NULL DEFAULT 0,
+`sales_orders_to_deliver` tinyint(4) NOT NULL DEFAULT 0,
+`purchase_orders_to_receive` tinyint(4) NOT NULL DEFAULT 0,
+`sales_invoice` tinyint(4) NOT NULL DEFAULT 0,
+`purchase_invoice` tinyint(4) NOT NULL DEFAULT 0,
+`new_quotations` tinyint(4) NOT NULL DEFAULT 0,
+`pending_quotations` tinyint(4) NOT NULL DEFAULT 0,
+`issue` tinyint(4) NOT NULL DEFAULT 0,
+`project` tinyint(4) NOT NULL DEFAULT 0,
+`purchase_orders_items_overdue` tinyint(4) NOT NULL DEFAULT 0,
+`calendar_events` tinyint(4) NOT NULL DEFAULT 0,
+`todo_list` tinyint(4) NOT NULL DEFAULT 0,
+`notifications` tinyint(4) NOT NULL DEFAULT 0,
+`add_quote` tinyint(4) NOT NULL DEFAULT 0,
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
@@ -373,14 +275,8 @@ index creation(creation))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:04,120 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAutomation Run`
-				ADD INDEX IF NOT EXISTS `automation_creation_index`(automation, creation)
-2026-11-15 07:19:04,153 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAutomation Run`
-				ADD INDEX IF NOT EXISTS `reference_doctype_reference_name_index`(reference_doctype, reference_name)
-2026-11-15 07:19:04,231 WARNING database DDL Query made to DB:
-create table `tabAutomation Flow` (
+2026-11-15 07:19:48,989 WARNING database DDL Query made to DB:
+create table `tabUOM` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -388,40 +284,24 @@ create table `tabAutomation Flow` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`title` varchar(140),
-`document_type` varchar(140),
-`enabled` tinyint(4) NOT NULL DEFAULT 0,
-`disabled_reason` text,
-`trigger_type` varchar(140),
-`trigger_field` varchar(140),
-`from_value` varchar(140),
-`to_value` varchar(140),
-`custom_event` varchar(140),
-`date_field` varchar(140),
-`date_offset` int(11) NOT NULL DEFAULT 0,
-`date_direction` varchar(140),
-`cron_expression` varchar(140),
-`next_run` datetime(6),
-`filters` longtext,
-`condition` longtext,
-`relationships` json,
-`revalidate_on_run` tinyint(4) NOT NULL DEFAULT 0,
-`run_as` varchar(140) DEFAULT 'Automation User',
-`automation_user` varchar(140) DEFAULT 'Administrator',
-`stop_on_error` tinyint(4) NOT NULL DEFAULT 1,
+			`uom_name` varchar(140) UNIQUE,
+`symbol` varchar(140),
+`common_code` varchar(64),
+`description` text,
+`category` varchar(140),
+`enabled` tinyint(4) NOT NULL DEFAULT 1,
+`must_be_whole_number` tinyint(4) NOT NULL DEFAULT 0,
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
 `_liked_by` text,
-index `next_run`(`next_run`),
-index creation(creation),
-index modified(modified))
+index creation(creation))
 			ENGINE=InnoDB
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:04,339 WARNING database DDL Query made to DB:
-create table `tabAutomation Trigger Queue` (
+2026-11-15 07:19:49,216 WARNING database DDL Query made to DB:
+create table `tabEmployee` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -429,224 +309,89 @@ create table `tabAutomation Trigger Queue` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`automation` varchar(140),
-`ref_doctype` varchar(140),
-`ref_name` varchar(140),
-`status` varchar(140) DEFAULT 'Pending',
-`triggered_at` datetime(6),
-`run_after` datetime(6),
-`attempt` int(11) NOT NULL DEFAULT 0,
-`depth` int(11) NOT NULL DEFAULT 0,
-`triggered_by` varchar(140),
-`event_payload` json,
-`resume_run` varchar(140),
-`resume_from_idx` int(11) NOT NULL DEFAULT 0,
+			`employee` varchar(140),
+`naming_series` varchar(140),
+`first_name` varchar(140),
+`middle_name` varchar(140),
+`last_name` varchar(140),
+`employee_name` varchar(140),
+`gender` varchar(140),
+`date_of_birth` date,
+`salutation` varchar(140),
+`date_of_joining` date,
+`image` text,
+`status` varchar(140) DEFAULT 'Active',
+`user_id` varchar(140),
+`create_user_permission` tinyint(4) NOT NULL DEFAULT 1,
+`create_user_automatically` tinyint(4) NOT NULL DEFAULT 0,
+`company` varchar(140),
+`department` varchar(140),
+`employee_number` varchar(140),
+`designation` varchar(140),
+`reports_to` varchar(140),
+`branch` varchar(140),
+`cell_number` varchar(140),
+`company_email` varchar(140),
+`personal_email` varchar(140),
+`prefered_contact_email` varchar(140),
+`prefered_email` varchar(140),
+`unsubscribed` tinyint(4) NOT NULL DEFAULT 0,
+`current_address` text,
+`current_accommodation_type` varchar(140),
+`permanent_address` text,
+`permanent_accommodation_type` varchar(140),
+`person_to_be_contacted` varchar(140),
+`emergency_phone_number` varchar(140),
+`relation` varchar(140),
+`attendance_device_id` varchar(140) UNIQUE,
+`holiday_list` varchar(140),
+`ctc` decimal(21,9) NOT NULL DEFAULT 0.0,
+`salary_currency` varchar(140),
+`salary_mode` varchar(140),
+`bank_name` varchar(140),
+`bank_ac_no` varchar(140),
+`iban` varchar(140),
+`marital_status` varchar(140),
+`family_background` text,
+`blood_group` varchar(140),
+`health_details` text,
+`passport_number` varchar(140),
+`valid_upto` date,
+`date_of_issue` date,
+`place_of_issue` varchar(140),
+`bio` longtext,
+`scheduled_confirmation_date` date,
+`final_confirmation_date` date,
+`contract_end_date` date,
+`notice_number_of_days` int(11) NOT NULL DEFAULT 0,
+`date_of_retirement` date,
+`resignation_letter_date` date,
+`relieving_date` date,
+`held_on` date,
+`new_workplace` varchar(140),
+`leave_encashed` varchar(140),
+`encashment_date` date,
+`reason_for_leaving` text,
+`feedback` text,
+`lft` int(11) NOT NULL DEFAULT 0,
+`rgt` int(11) NOT NULL DEFAULT 0,
+`old_parent` varchar(140),
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
 `_liked_by` text,
-index `automation`(`automation`),
-index `ref_doctype`(`ref_doctype`),
 index `status`(`status`),
-index `run_after`(`run_after`),
+index `designation`(`designation`),
 index creation(creation))
 			ENGINE=InnoDB
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:04,417 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAutomation Trigger Queue`
-		ADD COLUMN `dedup_key` VARCHAR(420)
-		AS (
-			CASE WHEN `status` IN ('Pending', 'Scheduled') AND `resume_run` IS NULL
-			THEN CONCAT_WS(':', `automation`, `ref_doctype`, `ref_name`) END
-		) VIRTUAL
-2026-11-15 07:19:04,453 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAutomation Trigger Queue` ADD UNIQUE INDEX `unique_dedup_key` (`dedup_key`)
-2026-11-15 07:19:04,494 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAutomation Trigger Queue`
-				ADD INDEX IF NOT EXISTS `drain_scan`(status, run_after, triggered_at)
-2026-11-15 07:19:04,546 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAutomation Trigger Queue`
-				ADD INDEX IF NOT EXISTS `pending_lookup`(automation, ref_doctype, ref_name)
-2026-11-15 07:19:04,597 WARNING database DDL Query made to DB:
-create table `tabAuto Repeat User` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`user` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:11,929 WARNING database DDL Query made to DB:
-create table `tabProcess Statement Of Accounts CC` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`cc` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,026 WARNING database DDL Query made to DB:
-create table `tabPromotional Scheme Price Discount` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`disable` tinyint(4) NOT NULL DEFAULT 0,
-`apply_multiple_pricing_rules` tinyint(4) NOT NULL DEFAULT 0,
-`rule_description` text,
-`min_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
-`max_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
-`min_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`max_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`rate_or_discount` varchar(140) DEFAULT 'Discount Percentage',
-`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`discount_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
-`for_price_list` varchar(140),
-`warehouse` varchar(140),
-`threshold_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
-`validate_applied_rule` tinyint(4) NOT NULL DEFAULT 0,
-`priority` varchar(140),
-`apply_discount_on_rate` tinyint(4) NOT NULL DEFAULT 0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,115 WARNING database DDL Query made to DB:
-create table `tabPurchase Taxes and Charges` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`category` varchar(140) DEFAULT 'Total',
-`add_deduct_tax` varchar(140) DEFAULT 'Add',
-`charge_type` varchar(140) DEFAULT 'On Net Total',
-`row_id` varchar(140),
-`account_head` varchar(140),
-`description` text,
-`is_tax_withholding_account` tinyint(4) NOT NULL DEFAULT 0,
-`set_by_item_tax_template` tinyint(4) NOT NULL DEFAULT 0,
-`allocate_full_amount_to_stock_items` tinyint(4) NOT NULL DEFAULT 1,
-`included_in_print_rate` tinyint(4) NOT NULL DEFAULT 0,
-`included_in_paid_amount` tinyint(4) NOT NULL DEFAULT 0,
-`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`cost_center` varchar(140),
-`project` varchar(140),
-`account_currency` varchar(140),
-`net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`tax_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`tax_amount_after_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_tax_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_tax_amount_after_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`dont_recompute_tax` tinyint(4) NOT NULL DEFAULT 0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,198 WARNING database DDL Query made to DB:
-create table `tabPayment Term` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`payment_term_name` varchar(140) UNIQUE,
-`invoice_portion` decimal(21,9) NOT NULL DEFAULT 0.0,
-`mode_of_payment` varchar(140),
-`due_date_based_on` varchar(140),
-`credit_days` int(11) NOT NULL DEFAULT 0,
-`credit_months` int(11) NOT NULL DEFAULT 0,
-`discount_type` varchar(140) DEFAULT 'Percentage',
-`discount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`discount_validity_based_on` varchar(140) DEFAULT 'Day(s) after invoice date',
-`discount_validity` int(11) NOT NULL DEFAULT 0,
-`description` text,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,299 WARNING database DDL Query made to DB:
-create table `tabPSOA Cost Center` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`cost_center_name` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,359 WARNING database DDL Query made to DB:
-create table `tabRepost Allowed Types` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`document_type` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,416 WARNING database DDL Query made to DB:
-create table `tabLedger Health Monitor Company` (
+2026-11-15 07:19:49,349 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmployee`
+				ADD INDEX IF NOT EXISTS `lft_rgt_index`(lft, rgt)
+2026-11-15 07:19:49,497 WARNING database DDL Query made to DB:
+create table `tabTransaction Deletion Record` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -655,6 +400,282 @@ create table `tabLedger Health Monitor Company` (
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
 			`company` varchar(140),
+`status` varchar(140),
+`error_log` longtext,
+`delete_bin_data_status` varchar(140) DEFAULT 'Pending',
+`delete_leads_and_addresses_status` varchar(140) DEFAULT 'Pending',
+`reset_company_default_values_status` varchar(140) DEFAULT 'Pending',
+`clear_notifications_status` varchar(140) DEFAULT 'Pending',
+`initialize_doctypes_table_status` varchar(140) DEFAULT 'Pending',
+`delete_transactions_status` varchar(140) DEFAULT 'Pending',
+`amended_from` varchar(140),
+`process_in_single_transaction` tinyint(4) NOT NULL DEFAULT 0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:49,664 WARNING database DDL Query made to DB:
+create table `tabSales Person` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`sales_person_name` varchar(140) UNIQUE,
+`parent_sales_person` varchar(140),
+`commission_rate` varchar(140),
+`is_group` tinyint(4) NOT NULL DEFAULT 0,
+`enabled` tinyint(4) NOT NULL DEFAULT 1,
+`employee` varchar(140),
+`department` varchar(140),
+`lft` int(11) NOT NULL DEFAULT 0,
+`rgt` int(11) NOT NULL DEFAULT 0,
+`old_parent` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `lft`(`lft`),
+index `rgt`(`rgt`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:49,816 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Person`
+				ADD INDEX IF NOT EXISTS `lft_rgt_index`(lft, rgt)
+2026-11-15 07:19:49,873 WARNING database DDL Query made to DB:
+create table `tabEmployee Group` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`employee_group_name` varchar(140) UNIQUE,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:50,193 WARNING database DDL Query made to DB:
+create table `tabCompany` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company_name` varchar(140) UNIQUE,
+`abbr` varchar(140),
+`default_currency` varchar(140),
+`country` varchar(140),
+`is_group` tinyint(4) NOT NULL DEFAULT 0,
+`default_holiday_list` varchar(140),
+`default_letter_head` varchar(140),
+`tax_id` varchar(140),
+`domain` varchar(140),
+`date_of_establishment` date,
+`parent_company` varchar(140),
+`reporting_currency` varchar(140),
+`company_logo` text,
+`date_of_incorporation` date,
+`phone_no` varchar(140),
+`email` varchar(140),
+`company_description` longtext,
+`date_of_commencement` date,
+`fax` varchar(140),
+`website` varchar(140),
+`registration_details` longtext,
+`lft` int(11) NOT NULL DEFAULT 0,
+`rgt` int(11) NOT NULL DEFAULT 0,
+`old_parent` varchar(140),
+`create_chart_of_accounts_based_on` varchar(140),
+`existing_company` varchar(140),
+`chart_of_accounts` varchar(140),
+`default_bank_account` varchar(140),
+`default_cash_account` varchar(140),
+`default_receivable_account` varchar(140),
+`default_payable_account` varchar(140),
+`write_off_account` varchar(140),
+`unrealized_profit_loss_account` varchar(140),
+`allow_account_creation_against_child_company` tinyint(4) NOT NULL DEFAULT 0,
+`default_expense_account` varchar(140),
+`default_income_account` varchar(140),
+`default_discount_account` varchar(140),
+`payment_terms` varchar(140),
+`cost_center` varchar(140),
+`default_finance_book` varchar(140),
+`exchange_gain_loss_account` varchar(140),
+`unrealized_exchange_gain_loss_account` varchar(140),
+`round_off_account` varchar(140),
+`round_off_cost_center` varchar(140),
+`round_off_for_opening` varchar(140),
+`default_deferred_revenue_account` varchar(140),
+`default_deferred_expense_account` varchar(140),
+`book_advance_payments_in_separate_party_account` tinyint(4) NOT NULL DEFAULT 0,
+`reconcile_on_advance_payment_date` tinyint(4) NOT NULL DEFAULT 0,
+`reconciliation_takes_effect_on` varchar(140) DEFAULT 'Oldest Of Invoice Or Advance',
+`default_advance_received_account` varchar(140),
+`default_advance_paid_account` varchar(140),
+`auto_exchange_rate_revaluation` tinyint(4) NOT NULL DEFAULT 0,
+`auto_err_frequency` varchar(140),
+`submit_err_jv` tinyint(4) NOT NULL DEFAULT 0,
+`exception_budget_approver_role` varchar(140),
+`accumulated_depreciation_account` varchar(140),
+`depreciation_expense_account` varchar(140),
+`series_for_depreciation_entry` varchar(140),
+`disposal_account` varchar(140),
+`depreciation_cost_center` varchar(140),
+`capital_work_in_progress_account` varchar(140),
+`asset_received_but_not_billed` varchar(140),
+`accounts_frozen_till_date` date,
+`role_allowed_for_frozen_entries` varchar(140),
+`default_buying_terms` varchar(140),
+`sales_monthly_history` text,
+`monthly_sales_target` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_monthly_sales` decimal(21,9) NOT NULL DEFAULT 0.0,
+`default_selling_terms` varchar(140),
+`default_sales_contact` varchar(140),
+`credit_limit` decimal(21,9) NOT NULL DEFAULT 0.0,
+`transactions_annual_history` longtext,
+`purchase_expense_account` varchar(140),
+`service_expense_account` varchar(140),
+`purchase_expense_contra_account` varchar(140),
+`expenses_added_to_stock_account` varchar(140),
+`expenses_added_to_stock_contra_account` varchar(140),
+`enable_perpetual_inventory` tinyint(4) NOT NULL DEFAULT 1,
+`enable_item_wise_inventory_account` tinyint(4) NOT NULL DEFAULT 0,
+`enable_provisional_accounting_for_non_stock_items` tinyint(4) NOT NULL DEFAULT 0,
+`default_inventory_account` varchar(140),
+`valuation_method` varchar(140) DEFAULT 'FIFO',
+`stock_adjustment_account` varchar(140),
+`stock_received_but_not_billed` varchar(140),
+`default_provisional_account` varchar(140),
+`default_operating_cost_account` varchar(140),
+`default_warehouse` varchar(140),
+`sample_retention_warehouse` varchar(140),
+`default_in_transit_warehouse` varchar(140),
+`default_warehouse_for_sales_return` varchar(140),
+`default_wip_warehouse` varchar(140),
+`default_fg_warehouse` varchar(140),
+`default_scrap_warehouse` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `lft`(`lft`),
+index `rgt`(`rgt`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:50,397 WARNING database DDL Query made to DB:
+create table `tabWorkstation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`workstation_name` varchar(140) UNIQUE,
+`workstation_type` varchar(140),
+`plant_floor` varchar(140),
+`disabled` tinyint(4) NOT NULL DEFAULT 0,
+`production_capacity` int(11) NOT NULL DEFAULT 1,
+`warehouse` varchar(140),
+`status` varchar(140),
+`on_status_image` text,
+`off_status_image` text,
+`hour_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`description` text,
+`holiday_list` varchar(140),
+`total_working_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:50,504 WARNING database DDL Query made to DB:
+create table `tabOperation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`workstation` varchar(140),
+`is_corrective_operation` tinyint(4) NOT NULL DEFAULT 0,
+`create_job_card_based_on_batch_size` tinyint(4) NOT NULL DEFAULT 0,
+`quality_inspection_template` varchar(140),
+`batch_size` int(11) NOT NULL DEFAULT 1,
+`total_operation_time` decimal(21,9) NOT NULL DEFAULT 0.0,
+`description` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:50,646 WARNING database DDL Query made to DB:
+create table `tabMaterial Request Plan Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`from_warehouse` varchar(140),
+`warehouse` varchar(140),
+`material_request_type` varchar(140),
+`item_name` varchar(140),
+`uom` varchar(140),
+`conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
+`from_bom` varchar(140),
+`main_item_code` varchar(140),
+`required_bom_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`projected_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`quantity` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`schedule_date` date,
+`description` longtext,
+`min_order_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`sales_order` varchar(140),
+`sub_assembly_item_reference` varchar(140),
+`actual_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`requested_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`reserved_qty_for_production` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ordered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`safety_stock` decimal(21,9) NOT NULL DEFAULT 0.0,
+index `item_code`(`item_code`),
+index `from_warehouse`(`from_warehouse`),
+index `warehouse`(`warehouse`),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -663,8 +684,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,519 WARNING database DDL Query made to DB:
-create table `tabItem Tax Template Detail` (
+2026-11-15 07:19:50,737 WARNING database DDL Query made to DB:
+create table `tabMaster Production Schedule Item` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -672,9 +693,15 @@ create table `tabItem Tax Template Detail` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`tax_type` varchar(140),
-`tax_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`not_applicable` tinyint(4) NOT NULL DEFAULT 0,
+			`item_code` varchar(140),
+`delivery_date` date,
+`cumulative_lead_time` int(11) NOT NULL DEFAULT 0,
+`order_release_date` date,
+`planned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`warehouse` varchar(140),
+`item_name` varchar(140),
+`bom_no` varchar(140),
+`uom` varchar(140),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -683,8 +710,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,592 WARNING database DDL Query made to DB:
-create table `tabProcess Subscription` (
+2026-11-15 07:19:50,818 WARNING database DDL Query made to DB:
+create table `tabJob Card Item` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -692,8 +719,519 @@ create table `tabProcess Subscription` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`posting_date` date,
-`subscription` varchar(140),
+			`item_code` varchar(140),
+`source_warehouse` varchar(140),
+`uom` varchar(140),
+`item_group` varchar(140),
+`stock_uom` varchar(140),
+`item_name` varchar(140),
+`description` text,
+`required_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`transferred_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`consumed_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:50,908 WARNING database DDL Query made to DB:
+create table `tabSub Operation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`operation` varchar(140),
+`time_in_mins` decimal(21,9) NOT NULL DEFAULT 0.0,
+`description` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,027 WARNING database DDL Query made to DB:
+create table `tabMaster Production Schedule` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140) DEFAULT 'MPS.YY.-.######',
+`company` varchar(140),
+`posting_date` date,
+`from_date` date,
+`to_date` date,
+`parent_warehouse` varchar(140),
+`sales_forecast` varchar(140),
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,131 WARNING database DDL Query made to DB:
+create table `tabJob Card Secondary Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`secondary_item_type` varchar(140),
+`description` text,
+`item_code` varchar(140),
+`item_name` varchar(140),
+`bom_secondary_item` varchar(140),
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,206 WARNING database DDL Query made to DB:
+create table `tabWorkstation Operating Component Account` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`expense_account` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,362 WARNING database DDL Query made to DB:
+create table `tabBOM` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`item` varchar(140),
+`quantity` decimal(21,9) NOT NULL DEFAULT 1.0,
+`uom` varchar(140),
+`cost_allocation_per` decimal(21,9) NOT NULL DEFAULT 100.0,
+`cost_allocation` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`with_operations` tinyint(4) NOT NULL DEFAULT 0,
+`track_semi_finished_goods` tinyint(4) NOT NULL DEFAULT 0,
+`transfer_material_against` varchar(140) DEFAULT 'Work Order',
+`routing` varchar(140),
+`fg_based_operating_cost` tinyint(4) NOT NULL DEFAULT 0,
+`operating_cost_per_bom_quantity` decimal(21,9) NOT NULL DEFAULT 0.0,
+`is_active` tinyint(4) NOT NULL DEFAULT 1,
+`is_default` tinyint(4) NOT NULL DEFAULT 1,
+`set_rate_of_sub_assembly_item_based_on_bom` tinyint(4) NOT NULL DEFAULT 1,
+`is_phantom_bom` tinyint(4) NOT NULL DEFAULT 0,
+`allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0,
+`inspection_required` tinyint(4) NOT NULL DEFAULT 0,
+`quality_inspection_template` varchar(140),
+`default_source_warehouse` varchar(140),
+`default_target_warehouse` varchar(140),
+`backflush_based_on` varchar(140),
+`operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`raw_material_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`secondary_items_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_raw_material_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_secondary_items_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_total_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rm_cost_as_per` varchar(140) DEFAULT 'Valuation Rate',
+`buying_price_list` varchar(140),
+`price_list_currency` varchar(140),
+`plc_conversion_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`currency` varchar(140),
+`conversion_rate` decimal(21,9) NOT NULL DEFAULT 1.0,
+`item_name` varchar(140),
+`image` text,
+`description` longtext,
+`has_variants` tinyint(4) NOT NULL DEFAULT 0,
+`project` varchar(140),
+`show_in_website` tinyint(4) NOT NULL DEFAULT 0,
+`route` text,
+`website_image` text,
+`thumbnail` varchar(140),
+`show_items` tinyint(4) NOT NULL DEFAULT 0,
+`show_operations` tinyint(4) NOT NULL DEFAULT 0,
+`web_long_description` longtext,
+`bom_creator` varchar(140),
+`bom_creator_item` varchar(140),
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `item`(`item`),
+index `bom_creator`(`bom_creator`),
+index `bom_creator_item`(`bom_creator_item`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,472 WARNING database DDL Query made to DB:
+create table `tabWorkstation Operating Component` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`component_name` varchar(140) UNIQUE,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,553 WARNING database DDL Query made to DB:
+create table `tabJob Card Operation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`sub_operation` varchar(140),
+`completed_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`completed_time` varchar(140),
+`status` varchar(140) DEFAULT 'Pending',
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,635 WARNING database DDL Query made to DB:
+create table `tabBOM Website Operation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`operation` varchar(140),
+`workstation` varchar(140),
+`time_in_mins` decimal(21,9) NOT NULL DEFAULT 0.0,
+`website_image` text,
+`thumbnail` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,763 WARNING database DDL Query made to DB:
+create table `tabProduction Plan Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`include_exploded_items` tinyint(4) NOT NULL DEFAULT 1,
+`item_code` varchar(140),
+`bom_no` varchar(140),
+`planned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`warehouse` varchar(140),
+`planned_start_date` datetime(6),
+`pending_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ordered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`description` longtext,
+`produced_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`sales_order` varchar(140),
+`sales_order_item` varchar(140),
+`material_request` varchar(140),
+`material_request_item` varchar(140),
+`product_bundle_item` varchar(140),
+`item_reference` varchar(140),
+`temporary_name` varchar(140),
+index `material_request_item`(`material_request_item`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,854 WARNING database DDL Query made to DB:
+create table `tabBOM Update Batch` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`level` int(11) NOT NULL DEFAULT 0,
+`batch_no` int(11) NOT NULL DEFAULT 0,
+`boms_updated` longtext,
+`status` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:51,983 WARNING database DDL Query made to DB:
+create table `tabWorkstation Type` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`workstation_type` varchar(140) UNIQUE,
+`hour_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`description` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:52,098 WARNING database DDL Query made to DB:
+create table `tabSales Forecast` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140) DEFAULT 'SF.YY.-.######',
+`company` varchar(140),
+`posting_date` date,
+`from_date` date,
+`frequency` varchar(140) DEFAULT 'Monthly',
+`demand_number` int(11) NOT NULL DEFAULT 6,
+`parent_warehouse` varchar(140),
+`amended_from` varchar(140),
+`status` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:52,250 WARNING database DDL Query made to DB:
+create table `tabBOM Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`operation` varchar(140),
+`operation_row_id` int(11) NOT NULL DEFAULT 0,
+`do_not_explode` tinyint(4) NOT NULL DEFAULT 0,
+`bom_no` varchar(140),
+`source_warehouse` varchar(140),
+`allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0,
+`is_stock_item` tinyint(4) NOT NULL DEFAULT 0,
+`description` longtext,
+`image` text,
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`qty_consumed_per_unit` decimal(21,9) NOT NULL DEFAULT 0.0,
+`has_variants` tinyint(4) NOT NULL DEFAULT 0,
+`include_item_in_manufacturing` tinyint(4) NOT NULL DEFAULT 0,
+`original_item` varchar(140),
+`sourced_by_supplier` tinyint(4) NOT NULL DEFAULT 0,
+`is_sub_assembly_item` tinyint(4) NOT NULL DEFAULT 0,
+`is_phantom_item` tinyint(4) NOT NULL DEFAULT 0,
+index `item_code`(`item_code`),
+index `bom_no`(`bom_no`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:52,348 WARNING database DDL Query made to DB:
+create table `tabBlanket Order Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`party_item_code` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`price_list_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_price_list_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ordered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`terms_and_conditions` text,
+index `item_code`(`item_code`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:52,526 WARNING database DDL Query made to DB:
+create table `tabJob Card` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`work_order` varchar(140),
+`operation` varchar(140),
+`for_quantity` decimal(21,9) NOT NULL DEFAULT 0.0,
+`workstation` varchar(140),
+`stock_uom` varchar(140),
+`production_item` varchar(140),
+`bom_no` varchar(140),
+`company` varchar(140),
+`naming_series` varchar(140) DEFAULT 'PO-JOB.#####',
+`posting_date` date,
+`finished_good` varchar(140),
+`semi_fg_bom` varchar(140),
+`workstation_type` varchar(140),
+`source_warehouse` varchar(140),
+`skip_material_transfer` tinyint(4) NOT NULL DEFAULT 0,
+`backflush_from_wip_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`track_semi_finished_goods` tinyint(4) NOT NULL DEFAULT 0,
+`wip_warehouse` varchar(140),
+`target_warehouse` varchar(140),
+`pending_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_completed_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`manufactured_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`transferred_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`quality_inspection_template` varchar(140),
+`quality_inspection` varchar(140),
+`expected_start_date` datetime(6),
+`time_required` decimal(21,9) NOT NULL DEFAULT 0.0,
+`expected_end_date` datetime(6),
+`actual_start_date` datetime(6),
+`total_time_in_mins` decimal(21,9) NOT NULL DEFAULT 0.0,
+`actual_end_date` datetime(6),
+`for_job_card` varchar(140),
+`is_corrective_job_card` tinyint(4) NOT NULL DEFAULT 0,
+`hour_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`for_operation` varchar(140),
+`item_name` varchar(140),
+`requested_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`is_paused` tinyint(4) NOT NULL DEFAULT 0,
+`is_subcontracted` tinyint(4) NOT NULL DEFAULT 0,
+`project` varchar(140),
+`remarks` text,
+`status` varchar(140) DEFAULT 'Open',
+`operation_row_id` int(11) NOT NULL DEFAULT 0,
+`amended_from` varchar(140),
+`operation_id` varchar(140),
+`sequence_id` int(11) NOT NULL DEFAULT 0,
+`serial_no` text,
+`serial_and_batch_bundle` varchar(140),
+`barcode` longtext,
+`batch_no` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `work_order`(`work_order`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:52,651 WARNING database DDL Query made to DB:
+create table `tabBOM Update Log` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`update_type` varchar(140),
+`status` varchar(140),
+`current_bom` varchar(140),
+`new_bom` varchar(140),
+`error_log` varchar(140),
+`current_level` int(11) NOT NULL DEFAULT 0,
+`processed_boms` longtext,
 `amended_from` varchar(140),
 `_user_tags` text,
 `_comments` text,
@@ -704,8 +1242,8 @@ index creation(creation))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,770 WARNING database DDL Query made to DB:
-create table `tabPurchase Invoice Advance` (
+2026-11-15 07:19:52,844 WARNING database DDL Query made to DB:
+create table `tabWork Order` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -713,15 +1251,226 @@ create table `tabPurchase Invoice Advance` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`reference_type` varchar(140),
-`reference_name` varchar(140),
+			`company` varchar(140),
+`naming_series` varchar(140),
+`production_item` varchar(140),
+`bom_no` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 1.0,
+`sales_order` varchar(140),
+`reserve_stock` tinyint(4) NOT NULL DEFAULT 0,
+`allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0,
+`produced_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`disassembled_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`material_transferred_for_manufacturing` decimal(21,9) NOT NULL DEFAULT 0.0,
+`additional_transferred_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`max_producible_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`wip_warehouse` varchar(140),
+`fg_warehouse` varchar(140),
+`scrap_warehouse` varchar(140),
+`skip_transfer` tinyint(4) NOT NULL DEFAULT 0,
+`from_wip_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`transfer_material_against` varchar(140),
+`use_multi_level_bom` tinyint(4) NOT NULL DEFAULT 1,
+`source_warehouse` varchar(140),
+`planned_start_date` datetime(6),
+`planned_end_date` datetime(6),
+`expected_delivery_date` date,
+`actual_start_date` datetime(6),
+`actual_end_date` datetime(6),
+`lead_time` decimal(21,9) NOT NULL DEFAULT 0.0,
+`planned_operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`actual_operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`additional_operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`corrective_operation_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`image` text,
+`item_name` varchar(140),
+`stock_uom` varchar(140),
+`description` text,
+`has_serial_no` tinyint(4) NOT NULL DEFAULT 0,
+`has_batch_no` tinyint(4) NOT NULL DEFAULT 0,
+`batch_size` decimal(21,9) NOT NULL DEFAULT 0.0,
+`update_consumed_material_cost_in_project` tinyint(4) NOT NULL DEFAULT 1,
+`project` varchar(140),
+`subcontracting_inward_order` varchar(140),
+`production_plan` varchar(140),
+`mps` varchar(140),
+`material_request` varchar(140),
+`material_request_item` varchar(140),
+`subcontracting_inward_order_item` varchar(140),
+`sales_order_item` varchar(140),
+`production_plan_sub_assembly_item` varchar(140),
+`production_plan_item` varchar(140),
+`product_bundle_item` varchar(140),
+`status` varchar(140) DEFAULT 'Draft',
+`track_semi_finished_goods` tinyint(4) NOT NULL DEFAULT 0,
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+`_seen` text,
+index `production_plan`(`production_plan`),
+index `status`(`status`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:53,026 WARNING database DDL Query made to DB:
+create table `tabBOM Creator Material` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`bom_node_id` int(11) NOT NULL DEFAULT 0,
+`operation_id` int(11) NOT NULL DEFAULT 0,
+`from_operation_id` int(11) NOT NULL DEFAULT 0,
+`part_node_id` int(11) NOT NULL DEFAULT 0,
+`item_code` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:53,121 WARNING database DDL Query made to DB:
+create table `tabWorkstation Cost` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`operating_component` varchar(140),
+`operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:53,296 WARNING database DDL Query made to DB:
+create table `tabProduction Plan Sub Assembly Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`production_item` varchar(140),
+`item_name` varchar(140),
+`fg_warehouse` varchar(140),
+`parent_item_code` varchar(140),
+`bom_no` varchar(140),
+`bom_level` int(11) NOT NULL DEFAULT 0,
+`type_of_manufacturing` varchar(140) DEFAULT 'In House',
+`required_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
+`projected_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`supplier` varchar(140),
+`purchase_order` varchar(140),
+`sales_order` varchar(140),
+`sales_order_item` varchar(140),
+`production_plan_item` varchar(140),
+`wo_produced_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ordered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`received_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`indent` int(11) NOT NULL DEFAULT 0,
+`schedule_date` datetime(6),
+`uom` varchar(140),
+`stock_uom` varchar(140),
+`actual_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`description` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:53,386 WARNING database DDL Query made to DB:
+create table `tabDowntime Entry` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`workstation` varchar(140),
+`operator` varchar(140),
+`from_time` datetime(6),
+`to_time` datetime(6),
+`downtime` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stop_reason` varchar(140),
 `remarks` text,
-`reference_row` varchar(140),
-`advance_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`allocated_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`exchange_gain_loss` decimal(21,9) NOT NULL DEFAULT 0.0,
-`ref_exchange_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`difference_posting_date` date,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `workstation`(`workstation`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:53,498 WARNING database DDL Query made to DB:
+create table `tabBOM Creator Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`part_number` varchar(140),
+`part_name` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 1.0,
+`design_quantity` decimal(21,9) NOT NULL DEFAULT 0.0,
+`node_id` int(11) NOT NULL DEFAULT 0,
+`parent_node_id` int(11) NOT NULL DEFAULT 0,
+`is_expandable` tinyint(4) NOT NULL DEFAULT 0,
+`source` varchar(140) DEFAULT 'Manual',
+`change_type` varchar(140),
+`exclude_from_bom` tinyint(4) NOT NULL DEFAULT 0,
+`description` text,
+`item_code` varchar(140),
+`item_name` varchar(140),
+`item_group` varchar(140),
+`is_phantom_item` tinyint(4) NOT NULL DEFAULT 0,
+`sourced_by_supplier` tinyint(4) NOT NULL DEFAULT 0,
+`bom_created` tinyint(4) NOT NULL DEFAULT 0,
+`uom` varchar(140),
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`do_not_explode` tinyint(4) NOT NULL DEFAULT 1,
+`bom_no` varchar(140),
+`operation` varchar(140),
+`instruction` text,
+`model_file` text,
+`placements` json,
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -730,8 +1479,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,830 WARNING database DDL Query made to DB:
-create table `tabSubscription Plan Detail` (
+2026-11-15 07:19:53,590 WARNING database DDL Query made to DB:
+create table `tabBOM Creator` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -739,8 +1488,57 @@ create table `tabSubscription Plan Detail` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`plan` varchar(140),
-`qty` int(11) NOT NULL DEFAULT 0,
+			`design_name` varchar(140),
+`item_code` varchar(140),
+`company` varchar(140),
+`design_file` text,
+`track_semi_finished_goods` tinyint(4) NOT NULL DEFAULT 0,
+`qty` decimal(21,9) NOT NULL DEFAULT 1.0,
+`rm_cost_as_per` varchar(140) DEFAULT 'Valuation Rate',
+`buying_price_list` varchar(140),
+`price_list_currency` varchar(140),
+`plc_conversion_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`set_rate_based_on_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`default_warehouse` varchar(140),
+`currency` varchar(140),
+`conversion_rate` decimal(21,9) NOT NULL DEFAULT 1.0,
+`raw_material_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`naming_series` varchar(140) DEFAULT 'BOM-CRE-.YYYY.-',
+`item_group` varchar(140),
+`project` varchar(140),
+`routing` varchar(140),
+`part_number` varchar(140),
+`is_phantom` tinyint(4) NOT NULL DEFAULT 0,
+`item_name` varchar(140),
+`uom` varchar(140),
+`remarks` longtext,
+`status` varchar(140) DEFAULT 'Draft',
+`previous_revision` varchar(140),
+`error_log` text,
+`revision` int(11) NOT NULL DEFAULT 1,
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:54,385 WARNING database DDL Query made to DB:
+create table `tabWorkstation Working Hour` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`start_time` time(6),
+`hours` decimal(21,9) NOT NULL DEFAULT 0.0,
+`end_time` time(6),
+`enabled` tinyint(4) NOT NULL DEFAULT 1,
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -749,8 +1547,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,887 WARNING database DDL Query made to DB:
-create table `tabSouth Africa VAT Account` (
+2026-11-15 07:19:54,465 WARNING database DDL Query made to DB:
+create table `tabProduction Plan Material Request Warehouse` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -758,7 +1556,7 @@ create table `tabSouth Africa VAT Account` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`account` varchar(140),
+			`warehouse` varchar(140),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -767,8 +1565,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:12,951 WARNING database DDL Query made to DB:
-create table `tabCustomer Group Item` (
+2026-11-15 07:19:54,549 WARNING database DDL Query made to DB:
+create table `tabProduction Plan Sales Order` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -776,160 +1574,11 @@ create table `tabCustomer Group Item` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`customer_group` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,020 WARNING database DDL Query made to DB:
-create table `tabSales Invoice Reference` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`sales_invoice` varchar(140),
-`posting_date` date,
+			`sales_order` varchar(140),
+`sales_order_date` date,
 `customer` varchar(140),
 `grand_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`is_return` tinyint(4) NOT NULL DEFAULT 0,
-`return_against` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,098 WARNING database DDL Query made to DB:
-create table `tabBank Account Subtype` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`account_subtype` varchar(140) UNIQUE,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,177 WARNING database DDL Query made to DB:
-create table `tabBank Account Type` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`account_type` varchar(140) UNIQUE,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,266 WARNING database DDL Query made to DB:
-create table `tabAccounting Dimension Detail` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`company` varchar(140),
-`reference_document` varchar(140),
-`default_dimension` varchar(140),
-`mandatory_for_bs` tinyint(4) NOT NULL DEFAULT 0,
-`mandatory_for_pl` tinyint(4) NOT NULL DEFAULT 0,
-`automatically_post_balancing_accounting_entry` tinyint(4) NOT NULL DEFAULT 0,
-`offsetting_account` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,351 WARNING database DDL Query made to DB:
-create table `tabProcess Payment Reconciliation Log` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`process_pr` varchar(140),
 `status` varchar(140),
-`allocated` tinyint(4) NOT NULL DEFAULT 0,
-`reconciled` tinyint(4) NOT NULL DEFAULT 0,
-`total_allocations` int(11) NOT NULL DEFAULT 0,
-`reconciled_entries` int(11) NOT NULL DEFAULT 0,
-`error_log` longtext,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,422 WARNING database DDL Query made to DB:
-create table `tabPayment Gateway Account` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`payment_gateway` varchar(140),
-`payment_channel` varchar(140) DEFAULT 'Email',
-`company` varchar(140),
-`is_default` tinyint(4) NOT NULL DEFAULT 0,
-`payment_account` varchar(140),
-`currency` varchar(140),
-`message` text DEFAULT 'Please click on the link below to make your payment',
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,633 WARNING database DDL Query made to DB:
-create table `tabPOS Customer Group` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`customer_group` varchar(140),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -938,8 +1587,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,696 WARNING database DDL Query made to DB:
-create table `tabPricing Rule Item Group` (
+2026-11-15 07:19:54,633 WARNING database DDL Query made to DB:
+create table `tabBOM Explosion Item` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -947,9 +1596,21 @@ create table `tabPricing Rule Item Group` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`item_group` varchar(140),
-`uom` varchar(140),
-index `item_group`(`item_group`),
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`source_warehouse` varchar(140),
+`operation` varchar(140),
+`description` longtext,
+`image` text,
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`qty_consumed_per_unit` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`include_item_in_manufacturing` tinyint(4) NOT NULL DEFAULT 0,
+`sourced_by_supplier` tinyint(4) NOT NULL DEFAULT 0,
+`is_sub_assembly_item` tinyint(4) NOT NULL DEFAULT 0,
+index `item_code`(`item_code`),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -958,8 +1619,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,882 WARNING database DDL Query made to DB:
-create table `tabPOS Profile` (
+2026-11-15 07:19:54,707 WARNING database DDL Query made to DB:
+create table `tabBOM Website Item` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -967,56 +1628,125 @@ create table `tabPOS Profile` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`company` varchar(140),
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`description` longtext,
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`website_image` text,
+index `item_code`(`item_code`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:54,873 WARNING database DDL Query made to DB:
+create table `tabProduction Plan Material Request` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`material_request` varchar(140),
+`material_request_date` date,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:54,976 WARNING database DDL Query made to DB:
+create table `tabBOM Creator Operation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`operation_id` int(11) NOT NULL DEFAULT 0,
+`bom_node_id` int(11) NOT NULL DEFAULT 0,
+`operation` varchar(140),
+`workstation_type` varchar(140),
+`time_in_mins` decimal(21,9) NOT NULL DEFAULT 0.0,
+`output_node_id` int(11) NOT NULL DEFAULT 0,
+`output_item` varchar(140),
+`output_quantity` decimal(21,9) NOT NULL DEFAULT 1.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:55,062 WARNING database DDL Query made to DB:
+create table `tabJob Card Scheduled Time` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`from_time` datetime(6),
+`to_time` datetime(6),
+`time_in_mins` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:55,207 WARNING database DDL Query made to DB:
+create table `tabBlanket Order` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`blanket_order_type` varchar(140),
 `customer` varchar(140),
-`country` varchar(140),
-`disabled` tinyint(4) NOT NULL DEFAULT 0,
-`warehouse` varchar(140),
-`company_address` varchar(140),
-`set_grand_total_to_default_mop` tinyint(4) NOT NULL DEFAULT 1,
+`customer_name` varchar(140),
+`supplier` varchar(140),
+`supplier_name` varchar(140),
+`order_no` varchar(140),
+`order_date` date,
+`from_date` date,
+`to_date` date,
+`company` varchar(140),
 `currency` varchar(140),
+`conversion_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `selling_price_list` varchar(140),
-`write_off_account` varchar(140),
-`write_off_cost_center` varchar(140),
-`write_off_limit` decimal(21,9) NOT NULL DEFAULT 1.0,
-`income_account` varchar(140),
-`expense_account` varchar(140),
-`taxes_and_charges` varchar(140),
-`tax_category` varchar(140),
-`account_for_change_amount` varchar(140),
-`disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0,
-`apply_discount_on` varchar(140) DEFAULT 'Grand Total',
-`allow_partial_payment` tinyint(4) NOT NULL DEFAULT 0,
-`cost_center` varchar(140),
-`project` varchar(140),
-`action_on_new_invoice` varchar(140) DEFAULT 'Always Ask',
-`validate_stock_on_save` tinyint(4) NOT NULL DEFAULT 0,
-`update_stock` tinyint(4) NOT NULL DEFAULT 1,
-`ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0,
-`print_receipt_on_order_complete` tinyint(4) NOT NULL DEFAULT 0,
-`hide_images` tinyint(4) NOT NULL DEFAULT 0,
-`hide_unavailable_items` tinyint(4) NOT NULL DEFAULT 0,
-`auto_add_item_to_cart` tinyint(4) NOT NULL DEFAULT 0,
-`allow_rate_change` tinyint(4) NOT NULL DEFAULT 0,
-`allow_discount_change` tinyint(4) NOT NULL DEFAULT 0,
-`print_format` varchar(140),
-`letter_head` varchar(140),
+`buying_price_list` varchar(140),
+`price_list_currency` varchar(140),
+`plc_conversion_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amended_from` varchar(140),
 `tc_name` varchar(140),
-`select_print_heading` varchar(140),
-`utm_source` varchar(140),
-`utm_campaign` varchar(140),
-`utm_medium` varchar(140),
+`terms` longtext,
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
 `_liked_by` text,
+index `company`(`company`),
 index creation(creation))
 			ENGINE=InnoDB
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:13,970 WARNING database DDL Query made to DB:
-create table `tabPayment Terms Template` (
+2026-11-15 07:19:55,338 WARNING database DDL Query made to DB:
+create table `tabRouting` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -1024,8 +1754,8 @@ create table `tabPayment Terms Template` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`template_name` varchar(140) UNIQUE,
-`allocate_payment_based_on_payment_terms` tinyint(4) NOT NULL DEFAULT 0,
+			`routing_name` varchar(140) UNIQUE,
+`disabled` tinyint(4) NOT NULL DEFAULT 0,
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
@@ -1035,8 +1765,441 @@ index creation(creation))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:14,216 WARNING database DDL Query made to DB:
-create table `tabSales Invoice Item` (
+2026-11-15 07:19:55,470 WARNING database DDL Query made to DB:
+create table `tabWork Order Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`operation` varchar(140),
+`item_code` varchar(140),
+`source_warehouse` varchar(140),
+`operation_row_id` int(11) NOT NULL DEFAULT 0,
+`item_name` varchar(140),
+`description` text,
+`allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0,
+`include_item_in_manufacturing` tinyint(4) NOT NULL DEFAULT 0,
+`required_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`transferred_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`requested_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`picked_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`consumed_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`returned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`subcontracted_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`available_qty_at_source_warehouse` decimal(21,9) NOT NULL DEFAULT 0.0,
+`available_qty_at_wip_warehouse` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`is_additional_item` tinyint(4) NOT NULL DEFAULT 0,
+`is_customer_provided_item` tinyint(4) NOT NULL DEFAULT 0,
+`voucher_detail_reference` varchar(140),
+index `item_code`(`item_code`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:55,536 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWork Order Item`
+				ADD INDEX IF NOT EXISTS `item_code_source_warehouse_index`(item_code, source_warehouse)
+2026-11-15 07:19:55,644 WARNING database DDL Query made to DB:
+create table `tabWork Order Operation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`operation` varchar(140),
+`status` varchar(140) DEFAULT 'Pending',
+`completed_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`pending_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`bom` varchar(140),
+`bom_operation` varchar(140),
+`workstation_type` varchar(140),
+`workstation` varchar(140),
+`sequence_id` int(11) NOT NULL DEFAULT 0,
+`quality_inspection_required` tinyint(4) NOT NULL DEFAULT 0,
+`bom_no` varchar(140),
+`finished_good` varchar(140),
+`output_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`is_subcontracted` tinyint(4) NOT NULL DEFAULT 0,
+`skip_material_transfer` tinyint(4) NOT NULL DEFAULT 0,
+`backflush_from_wip_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`source_warehouse` varchar(140),
+`wip_warehouse` varchar(140),
+`fg_warehouse` varchar(140),
+`description` longtext,
+`planned_start_time` datetime(6),
+`hour_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`time_in_mins` decimal(21,9) NOT NULL DEFAULT 0.0,
+`planned_end_time` datetime(6),
+`batch_size` decimal(21,9) NOT NULL DEFAULT 1.0,
+`planned_operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`actual_start_time` datetime(6),
+`actual_operation_time` decimal(21,9) NOT NULL DEFAULT 0.0,
+`actual_end_time` datetime(6),
+`actual_operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:55,724 WARNING database DDL Query made to DB:
+create table `tabPlant Floor` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`floor_name` varchar(140) UNIQUE,
+`company` varchar(140),
+`warehouse` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:55,851 WARNING database DDL Query made to DB:
+create table `tabProduction Plan` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`company` varchar(140),
+`get_items_from` varchar(140),
+`posting_date` date,
+`reserve_stock` tinyint(4) NOT NULL DEFAULT 0,
+`consider_process_loss` tinyint(4) NOT NULL DEFAULT 0,
+`item_code` varchar(140),
+`customer` varchar(140),
+`warehouse` varchar(140),
+`project` varchar(140),
+`sales_order_status` varchar(140),
+`from_date` date,
+`to_date` date,
+`from_delivery_date` date,
+`to_delivery_date` date,
+`combine_items` tinyint(4) NOT NULL DEFAULT 0,
+`sub_assembly_warehouse` varchar(140),
+`skip_available_sub_assembly_item` tinyint(4) NOT NULL DEFAULT 1,
+`combine_sub_items` tinyint(4) NOT NULL DEFAULT 0,
+`include_non_stock_items` tinyint(4) NOT NULL DEFAULT 1,
+`include_subcontracted_items` tinyint(4) NOT NULL DEFAULT 1,
+`consider_minimum_order_qty` tinyint(4) NOT NULL DEFAULT 0,
+`include_safety_stock` tinyint(4) NOT NULL DEFAULT 0,
+`ignore_existing_ordered_qty` tinyint(4) NOT NULL DEFAULT 1,
+`raw_material_group_warehouse` varchar(140),
+`for_warehouse` varchar(140),
+`total_planned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_produced_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`status` varchar(140) DEFAULT 'Draft',
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `status`(`status`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:55,927 WARNING database DDL Query made to DB:
+create table `tabJob Card Time Log` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`employee` varchar(140),
+`from_time` datetime(6),
+`to_time` datetime(6),
+`time_in_mins` decimal(21,9) NOT NULL DEFAULT 0.0,
+`completed_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`operation` varchar(140),
+index `employee`(`employee`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:56,019 WARNING database DDL Query made to DB:
+create table `tabSales Forecast Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`uom` varchar(140),
+`delivery_date` date,
+`demand_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`warehouse` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:56,110 WARNING database DDL Query made to DB:
+create table `tabProduction Plan Item Reference` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_reference` varchar(140),
+`sales_order` varchar(140),
+`sales_order_item` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:56,251 WARNING database DDL Query made to DB:
+create table `tabBOM Operation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`operation` varchar(140),
+`sequence_id` int(11) NOT NULL DEFAULT 0,
+`finished_good` varchar(140),
+`finished_good_qty` decimal(21,9) NOT NULL DEFAULT 1.0,
+`bom_no` varchar(140),
+`workstation_type` varchar(140),
+`workstation` varchar(140),
+`time_in_mins` decimal(21,9) NOT NULL DEFAULT 0.0,
+`fixed_time` tinyint(4) NOT NULL DEFAULT 0,
+`is_subcontracted` tinyint(4) NOT NULL DEFAULT 0,
+`is_final_finished_good` tinyint(4) NOT NULL DEFAULT 0,
+`set_cost_based_on_bom_qty` tinyint(4) NOT NULL DEFAULT 0,
+`quality_inspection_required` tinyint(4) NOT NULL DEFAULT 0,
+`skip_material_transfer` tinyint(4) NOT NULL DEFAULT 0,
+`backflush_from_wip_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`source_warehouse` varchar(140),
+`wip_warehouse` varchar(140),
+`fg_warehouse` varchar(140),
+`hour_rate` decimal(21,2) NOT NULL DEFAULT 0.0,
+`base_hour_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`batch_size` decimal(21,9) NOT NULL DEFAULT 1.0,
+`cost_per_unit` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_cost_per_unit` decimal(21,9) NOT NULL DEFAULT 0.0,
+`operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`description` longtext,
+`image` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:56,360 WARNING database DDL Query made to DB:
+create table `tabBOM Secondary Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`secondary_item_type` varchar(140),
+`uom` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`conversion_factor` decimal(21,9) NOT NULL DEFAULT 1.0,
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`image` text,
+`description` longtext,
+`valuation_type` varchar(140) DEFAULT 'Valuation Rate',
+`cost_allocation_per` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_per` decimal(21,9) NOT NULL DEFAULT 0.0,
+`cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`process_loss_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:56,776 WARNING database DDL Query made to DB:
+create table `tabItem Lead Time` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140) UNIQUE,
+`shift_time_in_hours` int(11) NOT NULL DEFAULT 0,
+`no_of_workstations` int(11) NOT NULL DEFAULT 0,
+`no_of_shift` int(11) NOT NULL DEFAULT 1,
+`total_workstation_time` int(11) NOT NULL DEFAULT 0,
+`manufacturing_time_in_mins` int(11) NOT NULL DEFAULT 0,
+`no_of_units_produced` int(11) NOT NULL DEFAULT 0,
+`daily_yield` decimal(21,9) NOT NULL DEFAULT 90.0,
+`capacity_per_day` int(11) NOT NULL DEFAULT 0,
+`purchase_time` int(11) NOT NULL DEFAULT 0,
+`buffer_time` int(11) NOT NULL DEFAULT 0,
+`item_name` varchar(140),
+`stock_uom` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:56,909 WARNING database DDL Query made to DB:
+create table `tabRepost Item Valuation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`based_on` varchar(140) DEFAULT 'Transaction',
+`voucher_type` varchar(140),
+`voucher_no` varchar(140),
+`item_code` varchar(140),
+`warehouse` varchar(140),
+`posting_date` date,
+`posting_time` time(6),
+`status` varchar(140) DEFAULT 'Queued',
+`company` varchar(140),
+`reposting_reference` varchar(140),
+`repost_only_accounting_ledgers` tinyint(4) NOT NULL DEFAULT 0,
+`allow_negative_stock` tinyint(4) NOT NULL DEFAULT 1,
+`via_landed_cost_voucher` tinyint(4) NOT NULL DEFAULT 0,
+`allow_zero_rate` tinyint(4) NOT NULL DEFAULT 0,
+`recreate_stock_ledgers` tinyint(4) NOT NULL DEFAULT 0,
+`recalculate_valuation_rate` tinyint(4) NOT NULL DEFAULT 0,
+`error_log` longtext,
+`items_to_be_repost` longtext,
+`total_reposting_count` int(11) NOT NULL DEFAULT 0,
+`current_index` int(11) NOT NULL DEFAULT 0,
+`gl_reposting_index` int(11) NOT NULL DEFAULT 0,
+`reposting_data_file` text,
+`amended_from` varchar(140),
+`total_vouchers` int(11) NOT NULL DEFAULT 0,
+`vouchers_posted` int(11) NOT NULL DEFAULT 0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `reposting_reference`(`reposting_reference`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:57,033 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Item Valuation`
+				ADD INDEX IF NOT EXISTS `item_warehouse`(warehouse, item_code)
+2026-11-15 07:19:57,068 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Item Valuation`
+				ADD INDEX IF NOT EXISTS `voucher_status`(voucher_no, voucher_type, status)
+2026-11-15 07:19:57,113 WARNING database DDL Query made to DB:
+create table `tabItem Website Specification` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`label` varchar(140),
+`description` longtext,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:57,207 WARNING database DDL Query made to DB:
+create table `tabManufacturer` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`short_name` varchar(140) UNIQUE,
+`full_name` varchar(140),
+`website` varchar(140),
+`country` varchar(140),
+`logo` text,
+`notes` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:57,477 WARNING database DDL Query made to DB:
+create table `tabPurchase Receipt Item` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -1047,372 +2210,8 @@ create table `tabSales Invoice Item` (
 			`barcode` varchar(140),
 `has_item_scanned` tinyint(4) NOT NULL DEFAULT 0,
 `item_code` varchar(140),
-`item_name` varchar(140),
-`customer_item_code` varchar(140),
-`description` longtext,
-`item_group` varchar(140),
-`brand` varchar(140),
-`image` text,
-`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
-`stock_uom` varchar(140),
-`uom` varchar(140),
-`conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
-`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
-`price_list_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_price_list_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`margin_type` varchar(140),
-`margin_rate_or_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`rate_with_margin` decimal(21,9) NOT NULL DEFAULT 0.0,
-`discount_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
-`discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`mapped_additional_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_rate_with_margin` decimal(21,9) NOT NULL DEFAULT 0.0,
-`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`item_tax_template` varchar(140),
-`tax_withholding_category` varchar(140),
-`base_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`pricing_rules` text,
-`stock_uom_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`is_free_item` tinyint(4) NOT NULL DEFAULT 0,
-`apply_tds` tinyint(4) NOT NULL DEFAULT 1,
-`grant_commission` tinyint(4) NOT NULL DEFAULT 0,
-`allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0,
-`net_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_net_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`delivered_by_supplier` tinyint(4) NOT NULL DEFAULT 0,
-`income_account` varchar(140),
-`is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0,
-`asset` varchar(140),
-`finance_book` varchar(140),
-`asset_gross_value` decimal(21,9) NOT NULL DEFAULT 0.0,
-`asset_value_after_depreciation` decimal(21,9) NOT NULL DEFAULT 0.0,
-`expense_account` varchar(140),
-`discount_account` varchar(140),
-`deferred_revenue_account` varchar(140),
-`service_stop_date` date,
-`enable_deferred_revenue` tinyint(4) NOT NULL DEFAULT 0,
-`service_start_date` date,
-`service_end_date` date,
-`weight_per_unit` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_weight` decimal(21,9) NOT NULL DEFAULT 0.0,
-`weight_uom` varchar(140),
-`warehouse` varchar(140),
-`target_warehouse` varchar(140),
-`quality_inspection` varchar(140),
-`serial_and_batch_bundle` varchar(140),
-`use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0,
-`incoming_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`item_tax_rate` text,
-`actual_batch_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
-`serial_no` text,
-`batch_no` varchar(140),
-`actual_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
-`company_total_stock` decimal(21,9) NOT NULL DEFAULT 0.0,
-`sales_order` varchar(140),
-`so_detail` varchar(140),
-`sales_invoice_item` varchar(140),
-`pick_list_item` varchar(140),
-`delivery_note` varchar(140),
-`dn_detail` varchar(140),
-`delivered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
-`pos_invoice` varchar(140),
-`pos_invoice_item` varchar(140),
-`scio_detail` varchar(140),
-`against_pick_list` varchar(140),
-`purchase_order` varchar(140),
-`purchase_order_item` varchar(140),
-`cost_center` varchar(140),
-`project` varchar(140),
-`page_break` tinyint(4) NOT NULL DEFAULT 0,
-index `item_code`(`item_code`),
-index `serial_and_batch_bundle`(`serial_and_batch_bundle`),
-index `batch_no`(`batch_no`),
-index `sales_order`(`sales_order`),
-index `so_detail`(`so_detail`),
-index `pick_list_item`(`pick_list_item`),
-index `delivery_note`(`delivery_note`),
-index `dn_detail`(`dn_detail`),
-index `pos_invoice`(`pos_invoice`),
-index `against_pick_list`(`against_pick_list`),
-index `purchase_order`(`purchase_order`),
-index `project`(`project`),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:14,563 WARNING database DDL Query made to DB:
-create table `tabShare Transfer` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`transfer_type` varchar(140),
-`date` date,
-`from_shareholder` varchar(140),
-`from_folio_no` varchar(140),
-`to_shareholder` varchar(140),
-`to_folio_no` varchar(140),
-`equity_or_liability_account` varchar(140),
-`asset_account` varchar(140),
-`share_type` varchar(140),
-`from_no` int(11) NOT NULL DEFAULT 0,
-`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`no_of_shares` int(11) NOT NULL DEFAULT 0,
-`to_no` int(11) NOT NULL DEFAULT 0,
-`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`company` varchar(140),
-`remarks` longtext,
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:14,634 WARNING database DDL Query made to DB:
-create table `tabPOS Search Fields` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`field` varchar(140),
-`fieldname` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:14,714 WARNING database DDL Query made to DB:
-create table `tabJournal Entry Account` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`account` varchar(140),
-`account_type` varchar(140),
-`bank_account` varchar(140),
-`party_type` varchar(140),
-`party` varchar(140),
-`cost_center` varchar(140),
-`project` varchar(140),
-`account_currency` varchar(140),
-`exchange_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`debit_in_account_currency` decimal(21,9) NOT NULL DEFAULT 0.0,
-`debit` decimal(21,9) NOT NULL DEFAULT 0.0,
-`credit_in_account_currency` decimal(21,9) NOT NULL DEFAULT 0.0,
-`credit` decimal(21,9) NOT NULL DEFAULT 0.0,
-`reference_type` varchar(140),
-`reference_name` varchar(140),
-`reference_due_date` date,
-`reference_detail_no` varchar(140),
-`advance_voucher_type` varchar(140),
-`advance_voucher_no` varchar(140),
-`is_tax_withholding_account` tinyint(4) NOT NULL DEFAULT 0,
-`is_advance` varchar(140),
-`user_remark` text,
-`against_account` text,
-index `account`(`account`),
-index `party_type`(`party_type`),
-index `reference_type`(`reference_type`),
-index `reference_name`(`reference_name`),
-index `advance_voucher_type`(`advance_voucher_type`),
-index `advance_voucher_no`(`advance_voucher_no`),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:14,783 WARNING database DDL Query made to DB:
-create table `tabBank Clearance Detail` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`payment_document` varchar(140),
-`payment_entry` varchar(140),
-`against_account` varchar(140),
-`amount` varchar(140),
-`posting_date` date,
-`cheque_number` varchar(140),
-`cheque_date` date,
-`clearance_date` date,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:14,840 WARNING database DDL Query made to DB:
-create table `tabPricing Rule Item Code` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`item_code` varchar(140),
-`uom` varchar(140),
-index `item_code`(`item_code`),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:14,915 WARNING database DDL Query made to DB:
-create table `tabUnreconcile Payment` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`company` varchar(140),
-`voucher_type` varchar(140),
-`voucher_no` varchar(140),
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:14,983 WARNING database DDL Query made to DB:
-create table `tabPOS Opening Entry Detail` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`mode_of_payment` varchar(140),
-`opening_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,198 WARNING database DDL Query made to DB:
-create table `tabProcess Deferred Accounting` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`company` varchar(140),
-`type` varchar(140),
-`account` varchar(140),
-`posting_date` date,
-`start_date` date,
-`end_date` date,
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,349 WARNING database DDL Query made to DB:
-create table `tabBank Transaction` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`naming_series` varchar(140) DEFAULT 'ACC-BTN-.YYYY.-',
-`date` date,
-`is_rule_evaluated` tinyint(4) NOT NULL DEFAULT 0,
-`matched_transaction_rule` varchar(140),
-`status` varchar(140) DEFAULT 'Pending',
-`bank_account` varchar(140),
-`company` varchar(140),
-`amended_from` varchar(140),
-`deposit` decimal(21,9) NOT NULL DEFAULT 0.0,
-`withdrawal` decimal(21,9) NOT NULL DEFAULT 0.0,
-`currency` varchar(140),
-`description` text,
-`reference_number` text,
-`transaction_id` varchar(140),
-`transaction_type` varchar(64),
-`allocated_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`unallocated_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`party_type` varchar(140),
-`party` varchar(140),
-`bank_party_name` varchar(140),
-`bank_party_account_number` varchar(140),
-`bank_party_iban` varchar(140),
-`included_fee` decimal(21,9) NOT NULL DEFAULT 0.0,
-`excluded_fee` decimal(21,9) NOT NULL DEFAULT 0.0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,541 WARNING database DDL Query made to DB:
-create table `tabPurchase Invoice Item` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`item_code` varchar(140),
 `product_bundle` varchar(140),
+`supplier_part_no` varchar(140),
 `item_name` varchar(140),
 `description` longtext,
 `brand` varchar(140),
@@ -1422,9 +2221,13 @@ create table `tabPurchase Invoice Item` (
 `qty` decimal(21,9) NOT NULL DEFAULT 0.0,
 `rejected_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
 `uom` varchar(140),
-`conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
 `stock_uom` varchar(140),
+`conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
+`retain_sample` tinyint(4) NOT NULL DEFAULT 0,
+`sample_quantity` int(11) NOT NULL DEFAULT 0,
+`received_stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
 `stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`returned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
 `price_list_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `base_price_list_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `margin_type` varchar(140),
@@ -1437,75 +2240,80 @@ create table `tabPurchase Invoice Item` (
 `base_rate_with_margin` decimal(21,9) NOT NULL DEFAULT 0.0,
 `rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`item_tax_template` varchar(140),
-`tax_withholding_category` varchar(140),
 `base_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `base_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
 `pricing_rules` text,
 `stock_uom_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `is_free_item` tinyint(4) NOT NULL DEFAULT 0,
-`apply_tds` tinyint(4) NOT NULL DEFAULT 1,
-`allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0,
 `net_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`item_tax_template` varchar(140),
 `base_net_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `base_net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
 `valuation_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `sales_incoming_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `item_tax_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`landed_cost_voucher_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
 `rm_supp_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`landed_cost_voucher_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount_difference_with_purchase_invoice` decimal(21,9) NOT NULL DEFAULT 0.0,
+`billed_amt` decimal(21,9) NOT NULL DEFAULT 0.0,
 `warehouse` varchar(140),
+`rejected_warehouse` varchar(140),
+`from_warehouse` varchar(140),
+`material_request` varchar(140),
+`purchase_order` varchar(140),
+`purchase_invoice` varchar(140),
+`allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0,
+`return_qty_from_rejected_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0,
+`asset_location` varchar(140),
+`asset_category` varchar(140),
+`schedule_date` date,
+`quality_inspection` varchar(140),
+`material_request_item` varchar(140),
+`purchase_order_item` varchar(140),
+`purchase_invoice_item` varchar(140),
+`purchase_receipt_item` varchar(140),
+`delivery_note_item` varchar(140),
+`delivery_note_packed_item` varchar(140),
+`putaway_rule` varchar(140),
 `serial_and_batch_bundle` varchar(140),
 `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0,
-`from_warehouse` varchar(140),
-`quality_inspection` varchar(140),
-`rejected_warehouse` varchar(140),
 `rejected_serial_and_batch_bundle` varchar(140),
 `serial_no` text,
 `rejected_serial_no` text,
 `batch_no` varchar(140),
-`manufacturer` varchar(140),
-`manufacturer_part_no` varchar(140),
-`expense_account` varchar(140),
-`wip_composite_asset` varchar(140),
-`is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0,
-`asset_location` varchar(140),
-`asset_category` varchar(140),
-`deferred_expense_account` varchar(140),
-`service_stop_date` date,
-`enable_deferred_expense` tinyint(4) NOT NULL DEFAULT 0,
-`service_start_date` date,
-`service_end_date` date,
-`item_tax_rate` longtext,
-`bom` varchar(140),
 `include_exploded_items` tinyint(4) NOT NULL DEFAULT 0,
-`purchase_invoice_item` varchar(140),
-`purchase_order` varchar(140),
-`po_detail` varchar(140),
-`purchase_receipt` varchar(140),
-`pr_detail` varchar(140),
-`sales_invoice_item` varchar(140),
-`material_request` varchar(140),
-`material_request_item` varchar(140),
-`delivered_by_supplier` tinyint(4) NOT NULL DEFAULT 0,
+`bom` varchar(140),
 `weight_per_unit` decimal(21,9) NOT NULL DEFAULT 0.0,
 `total_weight` decimal(21,9) NOT NULL DEFAULT 0.0,
 `weight_uom` varchar(140),
+`manufacturer` varchar(140),
+`manufacturer_part_no` varchar(140),
+`expense_account` varchar(140),
+`item_tax_rate` longtext,
+`wip_composite_asset` varchar(140),
+`provisional_expense_account` varchar(140),
 `project` varchar(140),
 `cost_center` varchar(140),
 `page_break` tinyint(4) NOT NULL DEFAULT 0,
+`sales_order` varchar(140),
+`sales_order_item` varchar(140),
+`subcontracting_receipt_item` varchar(140),
 index `item_code`(`item_code`),
+index `purchase_order`(`purchase_order`),
+index `material_request_item`(`material_request_item`),
+index `purchase_order_item`(`purchase_order_item`),
+index `purchase_invoice_item`(`purchase_invoice_item`),
+index `purchase_receipt_item`(`purchase_receipt_item`),
+index `delivery_note_item`(`delivery_note_item`),
+index `delivery_note_packed_item`(`delivery_note_packed_item`),
 index `serial_and_batch_bundle`(`serial_and_batch_bundle`),
 index `rejected_serial_and_batch_bundle`(`rejected_serial_and_batch_bundle`),
 index `batch_no`(`batch_no`),
-index `purchase_order`(`purchase_order`),
-index `po_detail`(`po_detail`),
-index `purchase_receipt`(`purchase_receipt`),
-index `pr_detail`(`pr_detail`),
-index `material_request`(`material_request`),
-index `material_request_item`(`material_request_item`),
-index `project`(`project`),
+index `sales_order`(`sales_order`),
+index `sales_order_item`(`sales_order_item`),
+index `subcontracting_receipt_item`(`subcontracting_receipt_item`),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -1514,8 +2322,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,606 WARNING database DDL Query made to DB:
-create table `tabUnreconcile Payment Entries` (
+2026-11-15 07:19:57,576 WARNING database DDL Query made to DB:
+create table `tabInventory Dimension` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -1523,24 +2331,30 @@ create table `tabUnreconcile Payment Entries` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`account` varchar(140),
-`party_type` varchar(140),
-`party` varchar(140),
-`reference_doctype` varchar(140),
-`reference_name` varchar(140),
-`allocated_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`account_currency` varchar(140),
-`unlinked` tinyint(4) NOT NULL DEFAULT 0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
+			`dimension_name` varchar(140) UNIQUE,
+`reference_document` varchar(140),
+`source_fieldname` varchar(140),
+`target_fieldname` varchar(140),
+`apply_to_all_doctypes` tinyint(4) NOT NULL DEFAULT 1,
+`validate_negative_stock` tinyint(4) NOT NULL DEFAULT 0,
+`document_type` varchar(140),
+`type_of_transaction` varchar(140),
+`fetch_from_parent` varchar(140),
+`istable` tinyint(4) NOT NULL DEFAULT 0,
+`condition` longtext,
+`reqd` tinyint(4) NOT NULL DEFAULT 0,
+`mandatory_depends_on_backend` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
 			ENGINE=InnoDB
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,666 WARNING database DDL Query made to DB:
-create table `tabPricing Rule Detail` (
+2026-11-15 07:19:57,684 WARNING database DDL Query made to DB:
+create table `tabQuality Inspection Reading` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -1548,49 +2362,27 @@ create table `tabPricing Rule Detail` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`pricing_rule` varchar(140),
-`item_code` varchar(140),
-`margin_type` varchar(140),
-`rate_or_discount` varchar(140),
-`child_docname` varchar(140),
-`rule_applied` tinyint(4) NOT NULL DEFAULT 1,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,718 WARNING database DDL Query made to DB:
-create table `tabPOS Item Group` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`item_group` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,830 WARNING database DDL Query made to DB:
-create table `tabCurrency Exchange Settings Details` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`key` varchar(140),
+			`specification` varchar(140),
+`parameter_group` varchar(140),
+`status` varchar(140) DEFAULT 'Accepted',
 `value` varchar(140),
+`numeric` tinyint(4) NOT NULL DEFAULT 1,
+`manual_inspection` tinyint(4) NOT NULL DEFAULT 0,
+`min_value` decimal(21,9) NOT NULL DEFAULT 0.0,
+`max_value` decimal(21,9) NOT NULL DEFAULT 0.0,
+`formula_based_criteria` tinyint(4) NOT NULL DEFAULT 0,
+`acceptance_formula` longtext,
+`reading_value` varchar(140),
+`reading_1` varchar(140),
+`reading_2` varchar(140),
+`reading_3` varchar(140),
+`reading_4` varchar(140),
+`reading_5` varchar(140),
+`reading_6` varchar(140),
+`reading_7` varchar(140),
+`reading_8` varchar(140),
+`reading_9` varchar(140),
+`reading_10` varchar(140),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -1599,8 +2391,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,910 WARNING database DDL Query made to DB:
-create table `tabFinancial Report Row` (
+2026-11-15 07:19:57,756 WARNING database DDL Query made to DB:
+create table `tabItem Reorder` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -1608,21 +2400,11 @@ create table `tabFinancial Report Row` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`reference_code` varchar(140),
-`display_name` varchar(140),
-`indentation_level` int(11) NOT NULL DEFAULT 0,
-`data_source` varchar(140),
-`balance_type` varchar(140),
-`fieldtype` varchar(140),
-`color` varchar(140),
-`bold_text` tinyint(4) NOT NULL DEFAULT 0,
-`italic_text` tinyint(4) NOT NULL DEFAULT 0,
-`hidden_calculation` tinyint(4) NOT NULL DEFAULT 0,
-`hide_when_empty` tinyint(4) NOT NULL DEFAULT 0,
-`reverse_sign` tinyint(4) NOT NULL DEFAULT 0,
-`include_in_charts` tinyint(4) NOT NULL DEFAULT 0,
-`advanced_filtering` tinyint(4) NOT NULL DEFAULT 0,
-`calculation_formula` longtext,
+			`warehouse` varchar(140),
+`warehouse_group` varchar(140),
+`warehouse_reorder_level` decimal(21,9) NOT NULL DEFAULT 0.0,
+`warehouse_reorder_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`material_request_type` varchar(140),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -1631,8 +2413,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:15,966 WARNING database DDL Query made to DB:
-create table `tabPOS Closing Entry Taxes` (
+2026-11-15 07:19:57,821 WARNING database DDL Query made to DB:
+create table `tabItem Manufacturer` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -1640,180 +2422,12 @@ create table `tabPOS Closing Entry Taxes` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`account_head` varchar(140),
-`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,035 WARNING database DDL Query made to DB:
-create table `tabShipping Rule Condition` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`from_value` decimal(21,9) NOT NULL DEFAULT 0.0,
-`to_value` decimal(21,9) NOT NULL DEFAULT 0.0,
-`shipping_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,136 WARNING database DDL Query made to DB:
-create table `tabPromotional Scheme` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`apply_on` varchar(140) DEFAULT 'Item Code',
-`disable` tinyint(4) NOT NULL DEFAULT 0,
-`mixed_conditions` tinyint(4) NOT NULL DEFAULT 0,
-`is_cumulative` tinyint(4) NOT NULL DEFAULT 0,
-`apply_rule_on_other` varchar(140),
-`other_item_code` varchar(140),
-`other_item_group` varchar(140),
-`other_brand` varchar(140),
-`selling` tinyint(4) NOT NULL DEFAULT 0,
-`buying` tinyint(4) NOT NULL DEFAULT 0,
-`applicable_for` varchar(140),
-`valid_from` date,
-`valid_upto` date,
-`company` varchar(140),
-`currency` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,382 WARNING database DDL Query made to DB:
-create table `tabPayment Request` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`payment_request_type` varchar(140) DEFAULT 'Inward',
-`transaction_date` date,
-`failed_reason` varchar(140),
-`naming_series` varchar(140),
-`company` varchar(140),
-`mode_of_payment` varchar(140),
-`party_type` varchar(140),
-`party` varchar(140),
-`party_name` varchar(140),
-`reference_doctype` varchar(140),
-`reference_name` varchar(140),
-`grand_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`currency` varchar(140),
-`is_a_subscription` tinyint(4) NOT NULL DEFAULT 0,
-`outstanding_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`party_account_currency` varchar(140),
-`bank_account` varchar(140),
-`bank` varchar(140),
-`bank_account_no` varchar(140),
-`account` varchar(140),
-`iban` varchar(140),
-`branch_code` varchar(140),
-`swift_number` varchar(140),
-`cost_center` varchar(140),
-`project` varchar(140),
-`print_format` varchar(140),
-`email_to` varchar(140),
-`subject` varchar(140),
-`payment_gateway_account` varchar(140),
-`status` varchar(140) DEFAULT 'Draft',
-`make_sales_invoice` tinyint(4) NOT NULL DEFAULT 0,
-`message` text,
-`mute_email` tinyint(4) NOT NULL DEFAULT 0,
-`payment_gateway` varchar(140),
-`payment_account` varchar(140),
-`payment_channel` varchar(140),
-`payment_order` varchar(140),
-`amended_from` varchar(140),
-`payment_url` varchar(500),
-`phone_number` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index `reference_name`(`reference_name`),
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,517 WARNING database DDL Query made to DB:
-create table `tabSales Taxes and Charges` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`charge_type` varchar(140),
-`row_id` varchar(140),
-`account_head` varchar(140),
+			`item_code` varchar(140),
+`manufacturer` varchar(140),
+`manufacturer_part_no` varchar(140),
+`item_name` varchar(140),
 `description` text,
-`included_in_print_rate` tinyint(4) NOT NULL DEFAULT 0,
-`included_in_paid_amount` tinyint(4) NOT NULL DEFAULT 0,
-`set_by_item_tax_template` tinyint(4) NOT NULL DEFAULT 0,
-`is_tax_withholding_account` tinyint(4) NOT NULL DEFAULT 0,
-`cost_center` varchar(140),
-`project` varchar(140),
-`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`account_currency` varchar(140),
-`net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`tax_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`tax_amount_after_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_tax_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_tax_amount_after_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`dont_recompute_tax` tinyint(4) NOT NULL DEFAULT 0,
-index `account_head`(`account_head`),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,579 WARNING database DDL Query made to DB:
-create table `tabBank` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`bank_name` varchar(140) UNIQUE,
-`swift_number` varchar(140) UNIQUE,
-`website` varchar(140),
-`plaid_access_token` varchar(140),
+`is_default` tinyint(4) NOT NULL DEFAULT 0,
 `_user_tags` text,
 `_comments` text,
 `_assign` text,
@@ -1823,8 +2437,376 @@ index creation(creation))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,648 WARNING database DDL Query made to DB:
-create table `tabAllowed To Transact With` (
+2026-11-15 07:19:57,931 WARNING database DDL Query made to DB:
+create table `tabPick List Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`description` text,
+`item_group` varchar(140),
+`warehouse` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 1.0,
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`picked_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`delivered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`transferred_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`actual_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`company_total_stock` decimal(21,9) NOT NULL DEFAULT 0.0,
+`serial_and_batch_bundle` varchar(140),
+`use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0,
+`serial_no` text,
+`batch_no` varchar(140),
+`sales_order` varchar(140),
+`sales_order_item` varchar(140),
+`product_bundle_item` varchar(140),
+`material_request` varchar(140),
+`material_request_item` varchar(140),
+index `item_code`(`item_code`),
+index `serial_and_batch_bundle`(`serial_and_batch_bundle`),
+index `batch_no`(`batch_no`),
+index `material_request`(`material_request`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:58,006 WARNING database DDL Query made to DB:
+create table `tabItem Supplier` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`supplier` varchar(140),
+`supplier_part_no` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:58,165 WARNING database DDL Query made to DB:
+create table `tabPick List` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`naming_series` varchar(140),
+`purpose` varchar(140) DEFAULT 'Material Transfer for Manufacture',
+`customer` varchar(140),
+`for_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`parent_warehouse` varchar(140),
+`consider_rejected_warehouses` tinyint(4) NOT NULL DEFAULT 0,
+`pick_manually` tinyint(4) NOT NULL DEFAULT 0,
+`ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0,
+`scan_barcode` varchar(140),
+`scan_mode` tinyint(4) NOT NULL DEFAULT 0,
+`prompt_qty` tinyint(4) NOT NULL DEFAULT 0,
+`group_same_items` tinyint(4) NOT NULL DEFAULT 0,
+`per_delivered` decimal(21,9) NOT NULL DEFAULT 0.0,
+`delivery_status` varchar(140),
+`status` varchar(140) DEFAULT 'Draft',
+`work_order` varchar(140),
+`customer_name` varchar(140),
+`material_request` varchar(140),
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `status`(`status`),
+index `work_order`(`work_order`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:58,339 WARNING database DDL Query made to DB:
+create table `tabSerial No` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`serial_no` varchar(140) UNIQUE,
+`item_code` varchar(140),
+`batch_no` varchar(140),
+`warehouse` varchar(140),
+`purchase_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`customer` varchar(140),
+`status` varchar(140),
+`item_name` varchar(140),
+`description` text,
+`item_group` varchar(140),
+`brand` varchar(140),
+`asset` varchar(140),
+`asset_status` varchar(140),
+`location` varchar(140),
+`employee` varchar(140),
+`warranty_expiry_date` date,
+`amc_expiry_date` date,
+`maintenance_status` varchar(140),
+`warranty_period` int(11) NOT NULL DEFAULT 0,
+`company` varchar(140),
+`work_order` varchar(140),
+`reference_doctype` varchar(140),
+`posting_date` date,
+`reference_name` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `maintenance_status`(`maintenance_status`),
+index `company`(`company`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:58,437 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial No`
+				ADD INDEX IF NOT EXISTS `item_code_warehouse_index`(item_code, warehouse)
+2026-11-15 07:19:58,491 WARNING database DDL Query made to DB:
+create table `tabShipment Parcel Template` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`parcel_template_name` varchar(140) UNIQUE,
+`length` decimal(21,9) NOT NULL DEFAULT 0.0,
+`width` decimal(21,9) NOT NULL DEFAULT 0.0,
+`height` decimal(21,9) NOT NULL DEFAULT 0.0,
+`weight` decimal(21,1) NOT NULL DEFAULT 0.0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:58,609 WARNING database DDL Query made to DB:
+create table `tabBin` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`warehouse` varchar(140),
+`actual_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`planned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`indented_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ordered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`reserved_qty_for_production` decimal(21,9) NOT NULL DEFAULT 0.0,
+`reserved_qty_for_sub_contract` decimal(21,9) NOT NULL DEFAULT 0.0,
+`reserved_qty_for_production_plan` decimal(21,9) NOT NULL DEFAULT 0.0,
+`projected_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`reserved_stock` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`company` varchar(140),
+`valuation_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_value` decimal(21,9) NOT NULL DEFAULT 0.0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `warehouse`(`warehouse`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:58,715 WARNING database DDL Query made to DB:
+alter table `tabBin`
+					add unique `unique_item_warehouse`(item_code, warehouse)
+2026-11-15 07:19:58,776 WARNING database DDL Query made to DB:
+create table `tabItem Customer Detail` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`customer_name` varchar(140),
+`customer_group` varchar(140),
+`ref_code` varchar(140),
+index `customer_name`(`customer_name`),
+index `ref_code`(`ref_code`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:58,939 WARNING database DDL Query made to DB:
+create table `tabDelivery Trip` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`company` varchar(140),
+`email_notification_sent` tinyint(4) NOT NULL DEFAULT 0,
+`driver` varchar(140),
+`driver_name` varchar(140),
+`driver_email` varchar(140),
+`driver_address` varchar(140),
+`total_distance` decimal(21,2) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`vehicle` varchar(140),
+`departure_time` datetime(6),
+`employee` varchar(140),
+`status` varchar(140),
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:59,020 WARNING database DDL Query made to DB:
+create table `tabItem Attribute Value` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`attribute_value` varchar(140),
+`abbr` varchar(140),
+index `abbr`(`abbr`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:59,095 WARNING database DDL Query made to DB:
+create table `tabItem Tax` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_tax_template` varchar(140),
+`tax_category` varchar(140),
+`valid_from` date,
+`minimum_net_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`maximum_net_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:59,214 WARNING database DDL Query made to DB:
+create table `tabItem Default` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`default_warehouse` varchar(140),
+`default_price_list` varchar(140),
+`default_discount_account` varchar(140),
+`default_inventory_account` varchar(140),
+`inventory_account_currency` varchar(140),
+`buying_cost_center` varchar(140),
+`default_supplier` varchar(140),
+`expense_account` varchar(140),
+`default_provisional_account` varchar(140),
+`purchase_expense_account` varchar(140),
+`purchase_expense_contra_account` varchar(140),
+`expenses_added_to_stock_account` varchar(140),
+`expenses_added_to_stock_contra_account` varchar(140),
+`selling_cost_center` varchar(140),
+`income_account` varchar(140),
+`default_cogs_account` varchar(140),
+`deferred_expense_account` varchar(140),
+`deferred_revenue_account` varchar(140),
+index `default_warehouse`(`default_warehouse`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:59,307 WARNING database DDL Query made to DB:
+create table `tabStock Entry Type` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`purpose` varchar(140) DEFAULT 'Material Issue',
+`add_to_transit` tinyint(4) NOT NULL DEFAULT 0,
+`is_standard` tinyint(4) NOT NULL DEFAULT 0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-11-15 07:19:59,425 WARNING database DDL Query made to DB:
+create table `tabCompany Restriction` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -1841,166 +2823,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,702 WARNING database DDL Query made to DB:
-create table `tabCampaign Item` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`campaign` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,812 WARNING database DDL Query made to DB:
-create table `tabCashier Closing Payments` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`mode_of_payment` varchar(140),
-`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,873 WARNING database DDL Query made to DB:
-create table `tabJournal Entry Template Account` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`account` varchar(140),
-`party_type` varchar(140),
-`party` varchar(140),
-`cost_center` varchar(140),
-`project` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:16,944 WARNING database DDL Query made to DB:
-create table `tabProcess Period Closing Voucher Detail` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`processing_date` date,
-`report_type` varchar(140) DEFAULT 'Profit and Loss',
-`status` varchar(140) DEFAULT 'Queued',
-`closing_balance` json,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,006 WARNING database DDL Query made to DB:
-ALTER TABLE `tabProcess Period Closing Voucher Detail`
-				ADD INDEX IF NOT EXISTS `parent_status_parentfield_idx_processing_date_index`(parent, status, parentfield, idx, processing_date)
-2026-11-15 07:19:17,163 WARNING database DDL Query made to DB:
-create table `tabMonthly Distribution Percentage` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`month` varchar(140),
-`percentage_allocation` decimal(21,9) NOT NULL DEFAULT 0.0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,225 WARNING database DDL Query made to DB:
-create table `tabRepost Payment Ledger Items` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`voucher_type` varchar(140),
-`voucher_no` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,342 WARNING database DDL Query made to DB:
-create table `tabPayment Schedule` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`payment_term` varchar(140),
-`description` text,
-`due_date` date,
-`invoice_portion` decimal(21,9) NOT NULL DEFAULT 0.0,
-`mode_of_payment` varchar(140),
-`due_date_based_on` varchar(140),
-`credit_days` int(11) NOT NULL DEFAULT 0,
-`credit_months` int(11) NOT NULL DEFAULT 0,
-`discount_date` date,
-`discount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`discount_type` varchar(140) DEFAULT 'Percentage',
-`discount_validity_based_on` varchar(140),
-`discount_validity` int(11) NOT NULL DEFAULT 0,
-`payment_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`outstanding` decimal(21,9) NOT NULL DEFAULT 0.0,
-`paid_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`discounted_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_payment_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_outstanding` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_paid_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,424 WARNING database DDL Query made to DB:
-create table `tabShipping Rule Country` (
+2026-11-15 07:19:59,531 WARNING database DDL Query made to DB:
+create table `tabPrice List Country` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -2017,8 +2841,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,513 WARNING database DDL Query made to DB:
-create table `tabRepost Accounting Ledger Items` (
+2026-11-15 07:19:59,657 WARNING database DDL Query made to DB:
+create table `tabLanded Cost Purchase Receipt` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -2026,726 +2850,11 @@ create table `tabRepost Accounting Ledger Items` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`voucher_type` varchar(140),
-`voucher_no` varchar(140),
-`status` varchar(140) DEFAULT 'Pending',
-`traceback` longtext,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,610 WARNING database DDL Query made to DB:
-create table `tabCurrency Exchange Settings Result` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`key` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,697 WARNING database DDL Query made to DB:
-create table `tabClosed Document` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`document_type` varchar(140),
-`closed` tinyint(4) NOT NULL DEFAULT 0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,764 WARNING database DDL Query made to DB:
-create table `tabTax Withholding Category` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`category_name` varchar(140),
-`tax_deduction_basis` varchar(140) DEFAULT 'Net Total',
-`round_off_tax_amount` tinyint(4) NOT NULL DEFAULT 0,
-`tax_on_excess_amount` tinyint(4) NOT NULL DEFAULT 0,
-`disable_cumulative_threshold` tinyint(4) NOT NULL DEFAULT 0,
-`disable_transaction_threshold` tinyint(4) NOT NULL DEFAULT 0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,864 WARNING database DDL Query made to DB:
-create table `tabTax Withholding Rate` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`from_date` date,
-`to_date` date,
-`tax_withholding_group` varchar(140),
-`tax_withholding_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`cumulative_threshold` decimal(21,9) NOT NULL DEFAULT 0.0,
-`single_threshold` decimal(21,9) NOT NULL DEFAULT 0.0,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:17,940 WARNING database DDL Query made to DB:
-create table `tabPOS Profile User` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`default` tinyint(4) NOT NULL DEFAULT 0,
-`user` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,049 WARNING database DDL Query made to DB:
-create table `tabExchange Rate Revaluation` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`posting_date` date,
-`rounding_loss_allowance` decimal(21,9) NOT NULL DEFAULT 0.05,
-`company` varchar(140),
-`gain_loss_unbooked` decimal(21,9) NOT NULL DEFAULT 0.0,
-`gain_loss_booked` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_gain_loss` decimal(21,9) NOT NULL DEFAULT 0.0,
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,164 WARNING database DDL Query made to DB:
-create table `tabProcess Payment Reconciliation` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`company` varchar(140),
-`party_type` varchar(140),
-`party` varchar(140),
-`receivable_payable_account` varchar(140),
-`default_advance_account` varchar(140),
-`from_invoice_date` date,
-`to_invoice_date` date,
-`from_payment_date` date,
-`to_payment_date` date,
-`cost_center` varchar(140),
-`bank_cash_account` varchar(140),
-`status` varchar(140),
-`error_log` longtext,
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,248 WARNING database DDL Query made to DB:
-create table `tabDunning Letter Text` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`language` varchar(140),
-`is_default_language` tinyint(4) NOT NULL DEFAULT 0,
-`body_text` longtext,
-`closing_text` longtext,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,315 WARNING database DDL Query made to DB:
-create table `tabBudget Distribution` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`start_date` date,
-`end_date` date,
-`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`percent` decimal(21,9) NOT NULL DEFAULT 0.0,
-index `start_date`(`start_date`),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,389 WARNING database DDL Query made to DB:
-create table `tabAccounting Dimension Filter` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`accounting_dimension` varchar(140),
-`fieldname` varchar(140),
-`disabled` tinyint(4) NOT NULL DEFAULT 0,
-`company` varchar(140),
-`apply_restriction_on_values` tinyint(4) NOT NULL DEFAULT 1,
-`allow_or_restrict` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,476 WARNING database DDL Query made to DB:
-create table `tabBank Transaction Payments` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`payment_document` varchar(140),
-`payment_entry` varchar(140),
-`allocated_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`clearance_date` date,
-`reconciliation_type` varchar(140) DEFAULT 'Matched',
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,580 WARNING database DDL Query made to DB:
-create table `tabSales Taxes and Charges Template` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`title` varchar(140),
-`is_default` tinyint(4) NOT NULL DEFAULT 0,
-`disabled` tinyint(4) NOT NULL DEFAULT 0,
-`company` varchar(140),
-`tax_category` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,768 WARNING database DDL Query made to DB:
-create table `tabShareholder` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`title` varchar(140),
-`naming_series` varchar(140),
-`folio_no` varchar(140) UNIQUE,
-`company` varchar(140),
-`is_company` tinyint(4) NOT NULL DEFAULT 0,
-`contact_list` longtext,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,866 WARNING database DDL Query made to DB:
-create table `tabInvoice Discounting` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`posting_date` date,
-`loan_start_date` date,
-`loan_period` int(11) NOT NULL DEFAULT 0,
-`loan_end_date` date,
-`status` varchar(140),
-`company` varchar(140),
-`total_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`bank_charges` decimal(21,9) NOT NULL DEFAULT 0.0,
-`short_term_loan` varchar(140),
-`bank_account` varchar(140),
-`bank_charges_account` varchar(140),
-`accounts_receivable_credit` varchar(140),
-`accounts_receivable_discounted` varchar(140),
-`accounts_receivable_unpaid` varchar(140),
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:18,940 WARNING database DDL Query made to DB:
-create table `tabSales Invoice Timesheet` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`activity_type` varchar(140),
-`description` text,
-`from_time` datetime(6),
-`to_time` datetime(6),
-`billing_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
-`billing_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`time_sheet` varchar(140),
-`timesheet_detail` varchar(140),
-`project_name` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:19,022 WARNING database DDL Query made to DB:
-create table `tabBank Statement Import Log` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`bank_account` varchar(140),
-`file` text,
-`status` varchar(140) DEFAULT 'Not Started',
-`currency` varchar(140),
-`number_of_transactions` int(11) NOT NULL DEFAULT 0,
-`start_date` date,
-`end_date` date,
-`closing_balance` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_debits` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_credits` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_debit_transactions` int(11) NOT NULL DEFAULT 0,
-`total_credit_transactions` int(11) NOT NULL DEFAULT 0,
-`detected_date_format` varchar(140),
-`detected_amount_format` varchar(140),
-`detected_header_index` int(11) NOT NULL DEFAULT 0,
-`detected_transaction_starting_index` int(11) NOT NULL DEFAULT 0,
-`detected_transaction_ending_index` int(11) NOT NULL DEFAULT 0,
-`pdf_tables` json,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:19,108 WARNING database DDL Query made to DB:
-create sequence if not exists ledger_health_id_seq nocache nocycle
-2026-11-15 07:19:19,130 WARNING database DDL Query made to DB:
-create table `tabLedger Health` (
-			name bigint primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`voucher_type` varchar(140),
-`voucher_no` varchar(140),
-`checked_on` datetime(6),
-`debit_credit_mismatch` tinyint(4) NOT NULL DEFAULT 0,
-`general_and_payment_ledger_mismatch` tinyint(4) NOT NULL DEFAULT 0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation),
-index modified(modified))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:19,196 WARNING database DDL Query made to DB:
-create table `tabShare Type` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`title` varchar(140) UNIQUE,
-`description` longtext,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:19,427 WARNING database DDL Query made to DB:
-create table `tabBank Guarantee` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`bg_type` varchar(140),
-`reference_doctype` varchar(140),
-`reference_docname` varchar(140),
-`customer` varchar(140),
+			`receipt_document_type` varchar(140),
+`receipt_document` varchar(140),
 `supplier` varchar(140),
-`project` varchar(140),
-`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`start_date` date,
-`validity` int(11) NOT NULL DEFAULT 0,
-`end_date` date,
-`bank` varchar(140),
-`bank_account` varchar(140),
-`account` varchar(140),
-`bank_account_no` varchar(140),
-`iban` varchar(140),
-`branch_code` varchar(140),
-`swift_number` varchar(140),
-`more_information` longtext,
-`bank_guarantee_number` varchar(140) UNIQUE,
-`name_of_beneficiary` varchar(140),
-`margin_money` decimal(21,9) NOT NULL DEFAULT 0.0,
-`charges` decimal(21,9) NOT NULL DEFAULT 0.0,
-`fixed_deposit_number` varchar(140),
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:19,497 WARNING database DDL Query made to DB:
-create table `tabPSOA Project` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`project_name` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:19,602 WARNING database DDL Query made to DB:
-create table `tabPOS Opening Entry` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`period_start_date` datetime(6),
-`period_end_date` date,
-`status` varchar(140) DEFAULT 'Draft',
 `posting_date` date,
-`set_posting_date` tinyint(4) NOT NULL DEFAULT 0,
-`company` varchar(140),
-`pos_profile` varchar(140),
-`pos_closing_entry` varchar(140),
-`user` varchar(140),
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:19,904 WARNING database DDL Query made to DB:
-create table `tabSales Invoice` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`company` varchar(140),
-`company_tax_id` varchar(140),
-`naming_series` varchar(140),
-`customer` varchar(140),
-`customer_name` text,
-`tax_id` varchar(140),
-`posting_date` date,
-`posting_time` time(6),
-`set_posting_time` tinyint(4) NOT NULL DEFAULT 0,
-`due_date` date,
-`is_pos` tinyint(4) NOT NULL DEFAULT 0,
-`pos_profile` varchar(140),
-`is_consolidated` tinyint(4) NOT NULL DEFAULT 0,
-`is_return` tinyint(4) NOT NULL DEFAULT 0,
-`return_against` varchar(140),
-`update_outstanding_for_self` tinyint(4) NOT NULL DEFAULT 1,
-`update_billed_amount_in_sales_order` tinyint(4) NOT NULL DEFAULT 0,
-`update_billed_amount_in_delivery_note` tinyint(4) NOT NULL DEFAULT 1,
-`is_debit_note` tinyint(4) NOT NULL DEFAULT 0,
-`apply_tds` tinyint(4) NOT NULL DEFAULT 0,
-`amended_from` varchar(140),
-`is_created_using_pos` tinyint(4) NOT NULL DEFAULT 0,
-`pos_closing_entry` varchar(140),
-`has_subcontracted` tinyint(4) NOT NULL DEFAULT 0,
-`cost_center` varchar(140),
-`project` varchar(140),
-`currency` varchar(140),
-`conversion_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`selling_price_list` varchar(140),
-`price_list_currency` varchar(140),
-`plc_conversion_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0,
-`scan_barcode` varchar(140),
-`update_stock` tinyint(4) NOT NULL DEFAULT 0,
-`set_warehouse` varchar(140),
-`set_target_warehouse` varchar(140),
-`total_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_net_weight` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_net_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`net_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`tax_category` varchar(140),
-`taxes_and_charges` varchar(140),
-`shipping_rule` varchar(140),
-`incoterm` varchar(140),
-`named_place` varchar(140),
-`base_total_taxes_and_charges` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_taxes_and_charges` decimal(21,9) NOT NULL DEFAULT 0.0,
-`use_company_roundoff_cost_center` tinyint(4) NOT NULL DEFAULT 0,
 `grand_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`in_words` text,
-`disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0,
-`rounding_adjustment` decimal(21,9) NOT NULL DEFAULT 0.0,
-`rounded_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_grand_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_in_words` text,
-`base_rounding_adjustment` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_rounded_total` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_advance` decimal(21,9) NOT NULL DEFAULT 0.0,
-`outstanding_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`tax_withholding_group` varchar(140),
-`ignore_tax_withholding_threshold` tinyint(4) NOT NULL DEFAULT 0,
-`override_tax_withholding_entries` tinyint(4) NOT NULL DEFAULT 0,
-`apply_discount_on` varchar(64) DEFAULT 'Grand Total',
-`base_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`coupon_code` varchar(140),
-`additional_discount_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
-`discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`is_cash_or_non_trade_discount` tinyint(4) NOT NULL DEFAULT 0,
-`additional_discount_account` varchar(140),
-`other_charges_calculation` longtext,
-`total_billing_hours` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_billing_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`cash_bank_account` varchar(140),
-`base_paid_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`paid_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_change_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`change_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`account_for_change_amount` varchar(140),
-`allocate_advances_automatically` tinyint(4) NOT NULL DEFAULT 0,
-`only_include_allocated_payments` tinyint(4) NOT NULL DEFAULT 0,
-`write_off_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_write_off_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`write_off_outstanding_amount_automatically` tinyint(4) NOT NULL DEFAULT 0,
-`write_off_account` varchar(140),
-`write_off_cost_center` varchar(140),
-`redeem_loyalty_points` tinyint(4) NOT NULL DEFAULT 0,
-`loyalty_points` int(11) NOT NULL DEFAULT 0,
-`loyalty_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`loyalty_program` varchar(140),
-`dont_create_loyalty_points` tinyint(4) NOT NULL DEFAULT 0,
-`loyalty_redemption_account` varchar(140),
-`loyalty_redemption_cost_center` varchar(140),
-`customer_address` varchar(140),
-`address_display` longtext,
-`contact_person` varchar(140),
-`contact_display` text,
-`contact_mobile` text,
-`contact_email` varchar(140),
-`territory` varchar(140),
-`shipping_address_name` varchar(140),
-`shipping_address` longtext,
-`dispatch_address_name` varchar(140),
-`dispatch_address` longtext,
-`company_address` varchar(140),
-`company_address_display` longtext,
-`company_contact_person` varchar(140),
-`ignore_default_payment_terms_template` tinyint(4) NOT NULL DEFAULT 0,
-`payment_terms_template` varchar(140),
-`tc_name` varchar(140),
-`terms` longtext,
-`po_no` varchar(140),
-`po_date` date,
-`debit_to` varchar(140),
-`party_account_currency` varchar(140),
-`is_opening` varchar(64) DEFAULT 'No',
-`unrealized_profit_loss_account` varchar(140),
-`against_income_account` text,
-`sales_partner` varchar(140),
-`amount_eligible_for_commission` decimal(21,9) NOT NULL DEFAULT 0.0,
-`commission_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`total_commission` decimal(21,9) NOT NULL DEFAULT 0.0,
-`letter_head` varchar(140),
-`group_same_items` tinyint(4) NOT NULL DEFAULT 0,
-`select_print_heading` varchar(140),
-`language` varchar(140),
-`subscription` varchar(140),
-`from_date` date,
-`to_date` date,
-`auto_repeat` varchar(140),
-`utm_source` varchar(140),
-`utm_medium` varchar(140),
-`utm_campaign` varchar(140),
-`utm_content` varchar(140),
-`status` varchar(64) DEFAULT 'Draft',
-`remarks` text,
-`customer_group` varchar(140),
-`title` varchar(140),
-`is_internal_customer` tinyint(4) NOT NULL DEFAULT 0,
-`represents_company` varchar(140),
-`inter_company_invoice_reference` varchar(140),
-`is_discounted` tinyint(4) NOT NULL DEFAULT 0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-`_seen` text,
-index `customer`(`customer`),
-index `posting_date`(`posting_date`),
-index `return_against`(`return_against`),
-index `project`(`project`),
-index `debit_to`(`debit_to`),
-index `inter_company_invoice_reference`(`inter_company_invoice_reference`),
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,158 WARNING database DDL Query made to DB:
-create table `tabPayment Reference` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`payment_term` varchar(140),
-`payment_schedule` varchar(140),
-`description` text,
-`due_date` date,
-`amount` decimal(21,2) NOT NULL DEFAULT 0.0,
-`currency` varchar(140),
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -2754,8 +2863,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,235 WARNING database DDL Query made to DB:
-create table `tabAccount Closing Balance` (
+2026-11-15 07:19:59,815 WARNING database DDL Query made to DB:
+create table `tabShipment Delivery Note` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -2763,76 +2872,8 @@ create table `tabAccount Closing Balance` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`closing_date` date,
-`account` varchar(140),
-`cost_center` varchar(140),
-`debit` decimal(21,9) NOT NULL DEFAULT 0.0,
-`credit` decimal(21,9) NOT NULL DEFAULT 0.0,
-`reporting_currency_exchange_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
-`debit_in_reporting_currency` decimal(21,9) NOT NULL DEFAULT 0.0,
-`credit_in_reporting_currency` decimal(21,9) NOT NULL DEFAULT 0.0,
-`account_currency` varchar(140),
-`debit_in_account_currency` decimal(21,9) NOT NULL DEFAULT 0.0,
-`credit_in_account_currency` decimal(21,9) NOT NULL DEFAULT 0.0,
-`project` varchar(140),
-`company` varchar(140),
-`finance_book` varchar(140),
-`period_closing_voucher` varchar(140),
-`is_period_closing_voucher_entry` tinyint(4) NOT NULL DEFAULT 0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index `closing_date`(`closing_date`),
-index `account`(`account`),
-index `company`(`company`),
-index `period_closing_voucher`(`period_closing_voucher`),
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,340 WARNING database DDL Query made to DB:
-create table `tabCashier Closing` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`naming_series` varchar(140) DEFAULT 'POS-CLO-',
-`user` varchar(140),
-`date` date,
-`from_time` time(6),
-`time` time(6),
-`expense` decimal(21,9) NOT NULL DEFAULT 0.0,
-`custody` decimal(21,9) NOT NULL DEFAULT 0.0,
-`returns` decimal(21,2) NOT NULL DEFAULT 0.0,
-`outstanding_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`net_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`amended_from` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,423 WARNING database DDL Query made to DB:
-create table `tabLoyalty Program Collection` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`tier_name` varchar(140),
-`min_spent` decimal(21,9) NOT NULL DEFAULT 0.0,
-`collection_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
+			`delivery_note` varchar(140),
+`grand_total` decimal(21,9) NOT NULL DEFAULT 0.0,
 parent varchar(140),
 parentfield varchar(140),
 parenttype varchar(140),
@@ -2841,8 +2882,8 @@ index parent(parent))
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4
 			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,504 WARNING database DDL Query made to DB:
-create table `tabBank Transaction Rule Description Conditions` (
+2026-11-15 07:19:59,893 WARNING database DDL Query made to DB:
+create table `tabLanded Cost Item` (
 			name varchar(140) primary key,
 			creation datetime(6),
 			modified datetime(6),
@@ -2850,153 +2891,22 @@ create table `tabBank Transaction Rule Description Conditions` (
 			owner varchar(140),
 			docstatus tinyint not null default '0',
 			idx int not null default '0',
-			`check` varchar(140),
-`value` text,
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,589 WARNING database DDL Query made to DB:
-create table `tabAccounting Dimension` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`document_type` varchar(140),
-`label` varchar(140) UNIQUE,
-`fieldname` varchar(140),
-`disabled` tinyint(4) NOT NULL DEFAULT 0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index `document_type`(`document_type`),
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,671 WARNING database DDL Query made to DB:
-create table `tabPOS Payment Method` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`default` tinyint(4) NOT NULL DEFAULT 0,
-`allow_in_returns` tinyint(4) NOT NULL DEFAULT 0,
-`mode_of_payment` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,762 WARNING database DDL Query made to DB:
-create table `tabAdvance Payment Ledger Entry` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`company` varchar(140),
-`voucher_type` varchar(140),
-`voucher_no` varchar(140),
-`against_voucher_type` varchar(140),
-`against_voucher_no` varchar(140),
-`currency` varchar(140),
-`exchange_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+			`item_code` varchar(140),
+`description` longtext,
+`receipt_document_type` varchar(140),
+`receipt_document` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
 `amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`base_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
-`event` varchar(140),
-`delinked` tinyint(4) NOT NULL DEFAULT 0,
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:20,836 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAdvance Payment Ledger Entry`
-				ADD INDEX IF NOT EXISTS `against_voucher_type_against_voucher_no_index`(against_voucher_type, against_voucher_no)
-2026-11-15 07:19:20,884 WARNING database DDL Query made to DB:
-ALTER TABLE `tabAdvance Payment Ledger Entry`
-				ADD INDEX IF NOT EXISTS `voucher_type_voucher_no_index`(voucher_type, voucher_no)
-2026-11-15 07:19:20,944 WARNING database DDL Query made to DB:
-create table `tabFiscal Year Company` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`company` varchar(140),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:21,000 WARNING database DDL Query made to DB:
-create table `tabPricing Rule Brand` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`brand` varchar(140),
-`uom` varchar(140),
-index `brand`(`brand`),
-parent varchar(140),
-parentfield varchar(140),
-parenttype varchar(140),
-index parent(parent))
-			ENGINE=InnoDB
-			ROW_FORMAT=DYNAMIC
-			CHARACTER SET=utf8mb4
-			COLLATE=utf8mb4_unicode_ci
-2026-11-15 07:19:21,075 WARNING database DDL Query made to DB:
-create table `tabDunning Type` (
-			name varchar(140) primary key,
-			creation datetime(6),
-			modified datetime(6),
-			modified_by varchar(140),
-			owner varchar(140),
-			docstatus tinyint not null default '0',
-			idx int not null default '0',
-			`dunning_type` varchar(140) UNIQUE,
-`is_default` tinyint(4) NOT NULL DEFAULT 0,
-`company` varchar(140),
-`dunning_fee` decimal(21,9) NOT NULL DEFAULT 0.0,
-`rate_of_interest` decimal(21,9) NOT NULL DEFAULT 0.0,
-`income_account` varchar(140),
+`is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0,
+`applicable_charges` decimal(21,9) NOT NULL DEFAULT 0.0,
+`purchase_receipt_item` varchar(140),
+`stock_entry_item` varchar(140),
 `cost_center` varchar(140),
-`_user_tags` text,
-`_comments` text,
-`_assign` text,
-`_liked_by` text,
-index creation(creation))
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
 			ENGINE=InnoDB
 			ROW_FORMAT=DYNAMIC
 			CHARACTER SET=utf8mb4

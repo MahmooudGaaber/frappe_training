@@ -103,3 +103,144 @@ Form Dict: {}
 2026-11-24 11:00:04,751 ERROR frappe Error while inserting deferred Error Log record: Error Log d6fr75i7r6: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.tasks.get_task</strong></details>) will get truncated, as max characters allowed is 140
 Site: maintenance.localhost
 Form Dict: {}
+2026-11-24 13:50:58,967 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.dashboard.stats'}
+2026-11-24 13:50:59,004 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.dashboard.stats'}
+2026-11-24 13:50:59,067 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.dashboard.stats'}
+2026-11-25 10:03:07,213 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'title': 'Water leak in kitchen', 'description': 'Under the sink', 'priority': 'High', 'specialty': 'Plumbing', 'cmd': 'maintenance.api.requests.create'}
+2026-11-25 10:03:54,670 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'title': 'Water leak in kitchen', 'description': 'Under the sink', 'priority': 'High', 'specialty': 'Plumbing', 'cmd': 'maintenance.api.requests.create'}
+2026-11-25 10:03:56,455 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'title': 'Water leak in kitchen', 'description': 'Under the sink', 'priority': 'High', 'specialty': 'Plumbing', 'cmd': 'maintenance.api.requests.create'}
+2026-11-25 10:05:37,988 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'page': '1', 'cmd': 'maintenance.api.requests.my_requests'}
+2026-11-25 10:11:07,956 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'title': 'Water leak in kitchen', 'description': 'Under the sink', 'priority': 'High', 'specialty': 'Plumbing', 'cmd': 'maintenance.api.requests.create'}
+2026-11-25 10:11:12,373 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'title': 'Water leak in kitchen', 'description': 'Under the sink', 'priority': 'High', 'specialty': 'Plumbing', 'cmd': 'maintenance.api.requests.create'}
+2026-11-25 10:16:01,324 ERROR frappe Error while inserting deferred Error Log record: Error Log v4dv48jsfi: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.requests.create&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-25 10:16:01,328 ERROR frappe Error while inserting deferred Error Log record: Error Log v4dlvikaut: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.requests.create&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-25 10:16:01,330 ERROR frappe Error while inserting deferred Error Log record: Error Log v4dm4h3n7v: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.requests.create&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-25 10:16:01,333 ERROR frappe Error while inserting deferred Error Log record: Error Log v4dg07a0ub: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.requests.my_reque</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-25 10:16:01,335 ERROR frappe Error while inserting deferred Error Log record: Error Log v4dc2h79nc: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.requests.create&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-25 10:16:01,337 ERROR frappe Error while inserting deferred Error Log record: Error Log v4din8r3f9: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.requests.create&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-25 10:16:03,179 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'name': 'MR-2026-0015', 'cmd': 'maintenance.api.tasks.upload_photo'}
+2026-11-25 10:17:10,246 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'name': 'MR-2026-0015', 'parts': '[{"part_name": "Capacitor", "qty": 2, "rate": 50}]', 'cmd': 'maintenance.api.tasks.add_parts'}
+2026-11-25 11:05:00,579 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'status': 'In Progress', 'cmd': 'maintenance.api.tasks.my_tasks'}
+2026-11-25 11:05:00,714 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'name': '', 'kind': 'after', 'cmd': 'maintenance.api.tasks.upload_photo'}
+2026-11-25 11:05:00,782 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'name': '', 'parts': '[{"part_name":"Capacitor","qty":2,"rate":50}]', 'cmd': 'maintenance.api.tasks.add_parts'}
+2026-11-25 11:34:11,045 ERROR frappe Error while inserting deferred Error Log record: Error Log ctu6g2p4t9: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.tasks.my_tasks</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-26 11:43:39,369 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.tasks.my_tasks'}
+2026-11-26 11:43:39,403 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'name': 'x', 'cmd': 'maintenance.api.tasks.get_task'}
+2026-11-26 11:43:39,421 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.tasks.update_status'}
+2026-11-26 11:43:39,438 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.tasks.upload_photo'}
+2026-11-26 11:43:39,455 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.tasks.add_parts'}
+2026-11-26 11:43:39,475 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.requests.create'}
+2026-11-26 11:43:39,491 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.requests.my_requests'}
+2026-11-26 11:43:39,513 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.api.dashboard.stats'}
+2026-11-26 11:48:01,821 ERROR frappe Error while inserting deferred Error Log record: Error Log 0phogpa8ur: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.tasks.my_tasks</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-26 11:48:01,824 ERROR frappe Error while inserting deferred Error Log record: Error Log 0pi0vked1s: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.tasks.get_task</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-26 11:48:01,826 ERROR frappe Error while inserting deferred Error Log record: Error Log 0pithep70c: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.tasks.update_stat</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-26 11:48:01,828 ERROR frappe Error while inserting deferred Error Log record: Error Log 0pil0i75m1: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.tasks.upload_phot</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-26 11:48:01,833 ERROR frappe Error while inserting deferred Error Log record: Error Log 0pio63oi6k: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.tasks.add_parts&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-26 11:48:01,835 ERROR frappe Error while inserting deferred Error Log record: Error Log 0piiv0ta0t: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.requests.create&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-26 11:48:01,837 ERROR frappe Error while inserting deferred Error Log record: Error Log 0pikfg9gsl: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.requests.my_reque</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-26 11:48:01,839 ERROR frappe Error while inserting deferred Error Log record: Error Log 0pih9fum1c: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.dashboard.stats&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-29 14:34:31,735 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.v1.tasks.get_tasks'}
+2026-11-29 14:34:31,783 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'cmd': 'maintenance.v1.dashboard.get_stats'}
+2026-11-29 15:47:03,860 ERROR frappe Error while inserting deferred Error Log record: Error Log g3elcr3vhd: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.tasks.my_tasks</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-29 15:47:03,865 ERROR frappe Error while inserting deferred Error Log record: Error Log g3eisghrdj: '<strong>Title</strong>' (<details><summary>You are not permitted to access this resource. Login to access</summary>Function <strong>maintenance.api.dashboard.stats&lt;/</strong></details>) will get truncated, as max characters allowed is 140
+Site: maintenance.localhost
+Form Dict: {}
+2026-11-30 14:32:10,199 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:32:10,257 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:32:10,470 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:32:41,034 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:32:41,152 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:50:02,032 ERROR frappe New Exception collected in error log
+Site: maintenance.localhost
+Form Dict: {'doctype': 'User', 'name': 'tech2@example.com', 'cmd': 'frappe.desk.form.load.getdoc'}

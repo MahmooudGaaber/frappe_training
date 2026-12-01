@@ -1,3 +1,18 @@
 2026-11-15 07:21:27,029 ERROR frappe New Exception collected in error log
 Site: erp.localhost
 Form Dict: {'limit_page_length': 20}
+2026-11-30 14:32:10,199 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:32:10,257 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:32:10,470 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:32:41,034 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}
+2026-11-30 14:32:41,152 ERROR frappe New Exception collected in error log
+Site: erp.localhost
+Form Dict: {}

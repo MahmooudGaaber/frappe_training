@@ -358,3 +358,47 @@ ALTER TABLE `tabMaintenance Request` ADD COLUMN `before_photo` text
 ALTER TABLE `tabRequest Status Log` ADD COLUMN `changed_on` datetime(6)
 2026-11-23 11:32:51,323 WARNING database DDL Query made to DB:
 ALTER TABLE `tabRequest Status Log` MODIFY `changed_by` varchar(140)
+2026-11-24 16:01:19,848 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parent varchar(140)
+2026-11-24 16:01:19,848 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parent varchar(140)
+2026-11-24 16:01:19,848 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parent varchar(140)
+2026-11-24 16:01:19,849 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parenttype varchar(140)
+2026-11-24 16:01:19,849 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parenttype varchar(140)
+2026-11-24 16:01:19,849 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parenttype varchar(140)
+2026-11-24 16:01:19,871 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parentfield varchar(140)
+2026-11-24 16:01:19,871 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parentfield varchar(140)
+2026-11-24 16:01:19,871 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parentfield varchar(140)
+2026-11-24 16:01:20,075 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest Parts` MODIFY `qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-11-24 16:01:20,075 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest Parts` MODIFY `qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-11-24 16:01:20,075 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest Parts` MODIFY `qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-11-24 16:01:35,226 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parent varchar(140)
+2026-11-24 16:01:35,226 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parent varchar(140)
+2026-11-24 16:01:35,226 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parent varchar(140)
+2026-11-24 16:01:35,226 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parenttype varchar(140)
+2026-11-24 16:01:35,226 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parenttype varchar(140)
+2026-11-24 16:01:35,226 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parenttype varchar(140)
+2026-11-24 16:01:35,227 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parentfield varchar(140)
+2026-11-24 16:01:35,227 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parentfield varchar(140)
+2026-11-24 16:01:35,227 WARNING database DDL Query made to DB:
+alter table `tabRequest Parts` add column if not exists parentfield varchar(140)
+2026-11-24 16:08:06,310 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMaintenance Request` ADD COLUMN `specialty` varchar(140)
